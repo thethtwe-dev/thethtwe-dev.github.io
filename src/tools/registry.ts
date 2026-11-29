@@ -4,6 +4,7 @@ import { jsonStudioTool } from './json-studio/meta';
 import { jwtInspectorTool } from './jwt-inspector/meta';
 import { qrGeneratorTool } from './qr-generator/meta';
 import { secretGeneratorTool } from './secret-generator/meta';
+import { timestampConverterTool } from './timestamp-converter/meta';
 import type { ToolCategory, ToolDefinition } from './types';
 
 /**
@@ -17,6 +18,7 @@ export const toolRegistry: readonly ToolDefinition[] = [
   hashGeneratorTool,
   jsonStudioTool,
   qrGeneratorTool,
+  timestampConverterTool,
 ];
 
 /** Lowercase kebab-case: `json-formatter`, `uuid-v4`. */

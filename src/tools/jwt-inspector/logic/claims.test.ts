@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { evaluateValidity, formatNumericDate, formatRelative, summarizeClaims } from './claims';
+import { evaluateValidity, formatNumericDate, summarizeClaims } from './claims';
 
 const NOW = Date.UTC(2026, 10, 29, 12, 0, 0); // 2026-11-29T12:00:00Z
 const NOW_S = NOW / 1000;
@@ -44,12 +44,6 @@ describe('formatting', () => {
 
   it('keeps sub-second precision in UTC output', () => {
     expect(formatNumericDate(NOW_S + 0.5, NOW, UTC_EN).utc).toBe('2026-11-29T12:00:00.500Z');
-  });
-
-  it('chooses the largest whole relative unit', () => {
-    expect(formatRelative(NOW - 2 * 86_400_000, NOW, 'en-US')).toBe('2 days ago');
-    expect(formatRelative(NOW + 90_000, NOW, 'en-US')).toBe('in 1 minute');
-    expect(formatRelative(NOW, NOW, 'en-US')).toBe('now');
   });
 });
 

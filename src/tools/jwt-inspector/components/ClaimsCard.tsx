@@ -1,7 +1,7 @@
 import { Badge, type BadgeVariant } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
+import { useNow } from '@/hooks/useNow';
 
-import { useNow } from '../hooks/useNow';
 import { evaluateValidity, summarizeClaims, type ValidityStatus } from '../logic/claims';
 import type { JsonObject } from '../logic/decode';
 

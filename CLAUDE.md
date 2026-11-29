@@ -55,7 +55,7 @@ src/
                                segmented control], Alert, CodeBlock, GitHubIcon, buttonVariants,
                                fieldStyles [shared field classes + SENSITIVE_FIELD_PROPS])
   config/site.ts               Site metadata (name, tagline, URLs)
-  hooks/                       Cross-cutting React hooks (useDocumentTitle, useAsync)
+  hooks/                       Cross-cutting React hooks (useDocumentTitle, useAsync, useNow)
   pages/                       HomePage, NotFoundPage, ErrorPage (route error boundary)
   test/setup.ts                Vitest setup (jest-dom matchers, matchMedia mock, cleanup)
   tools/
@@ -69,7 +69,8 @@ src/
   utils/                       Helpers: cn.ts (clsx + tailwind-merge), clipboard.ts (text + PNG),
                                dom.ts (isTextEntryTarget for single-key shortcuts),
                                encoding.ts (UTF-8 / hex / Base64 / Base64URL, strict decoders,
-                               tryDecodeBytes), format.ts (formatBytes), download.ts (Blob downloads)
+                               tryDecodeBytes), format.ts (formatBytes), download.ts (Blob downloads),
+                               time.ts (formatRelative)
 ```
 
 ### Data flow
