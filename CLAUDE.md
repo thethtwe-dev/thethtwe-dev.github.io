@@ -26,8 +26,8 @@ Vite 8 · React 19 · TypeScript 6 (`strict`, `noUncheckedIndexedAccess`) · Tai
 (CSS-first config in `src/index.css`) · `react-router-dom` v7 (data router) · `lucide-react` ·
 ESLint 10 flat config (`typescript-eslint` strict-type-checked, React Hooks, React Refresh) ·
 Prettier (+ Tailwind class sorting) · Vitest + Testing Library · self-hosted Ubuntu font
-(`@fontsource/ubuntu`) · tool libraries: `uqr` (QR encoding; zero dependencies, MIT) and
-`pdf-lib` (PDF Studio; MIT). Tool libraries MUST only be imported from that tool's code, and a
+(`@fontsource/ubuntu`) and Pyidaungsu for Myanmar (vendored WOFF2, `src/assets/fonts/`) ·
+tool libraries: `uqr` (QR encoding; zero dependencies, MIT) and `pdf-lib` (PDF Studio; MIT). Tool libraries MUST only be imported from that tool's code, and a
 heavy one belongs behind a dynamic `import()` (see `pdf-studio/loadEngine.ts`) so it is its own
 lazy chunk. pdf-lib has had no release since 2021: it is stable, but re-evaluate (e.g. a
 maintained fork) if a bug or security issue appears.
@@ -146,8 +146,9 @@ Zero-dependency — no Workbox or PWA plugin.
 
 1. **100% client-side.** No backend, no analytics, no telemetry, no third-party scripts, fonts,
    CDNs or images. All assets are bundled or in `public/`. Fonts are self-hosted via
-   `@fontsource/*` packages (bundled into `dist/assets/`) — never Google Fonts or another CDN;
-   the CSP keeps `font-src 'self'`.
+   `@fontsource/*` packages or vendored WOFF2 files with their licence in `src/assets/fonts/`
+   (bundled into `dist/assets/`) — never Google Fonts or another CDN; the CSP keeps
+   `font-src 'self'`.
 2. **No network calls with user data.** The production CSP (`vite.config.ts`) sets
    `connect-src 'self'`; do not loosen it. If a tool genuinely needs a network resource,
    stop and discuss first.
@@ -241,6 +242,14 @@ Zero-dependency — no Workbox or PWA plugin.
   font requests. Ubuntu has no 600 face: `font-semibold` resolves to the real Ubuntu Bold (700),
   not a synthesized bold. Use only `font-normal`, `font-medium`, `font-semibold`/`font-bold`;
   importing more weights or subsets needs a reason (each adds ~30 kB).
+- **Myanmar script** renders in self-hosted **Pyidaungsu 1.8.3** (SIL OFL 1.1; WOFF2 400/700 in
+  `src/assets/fonts/` with `OFL.txt` and a provenance README). Its `@font-face` rules in
+  `src/index.css` use `unicode-range: U+1000-109F, U+A9E0-A9FF, U+AA60-AA7F`, and it sits second
+  in `--font-sans` (after Ubuntu) and last before `monospace` in `--font-mono`, so Burmese is
+  always Pyidaungsu while Latin text, digits and code keep Ubuntu / the monospace stack. The file
+  is only downloaded when a page shows Myanmar text (the service worker pre-caches it for
+  offline use). `font-medium` uses Regular and `font-semibold`/`font-bold` use Bold. Mark
+  Burmese snippets with `lang="my"`. Never use `local()` for it (version drift, fingerprinting).
 - **Monospace** (`font-mono`, system stack) for code, keys, hashes, generated values, counts and
   slugs; sans for prose. Use `tabular-nums` for changing numbers.
 - **Reuse primitives** from `components/ui` before writing new markup. Buttons that navigate

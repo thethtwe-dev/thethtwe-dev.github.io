@@ -3,17 +3,42 @@
 /* Class-based dark mode: `.dark` on <html> is managed by ThemeProvider + public/theme-init.js. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Myanmar script: self-hosted Pyidaungsu 1.8.3 (SIL OFL 1.1; see src/assets/fonts/README.md).
+ * unicode-range limits it to the Myanmar blocks, so it is only downloaded for pages with Burmese
+ * text and never replaces Ubuntu or the monospace faces for Latin text, digits or code.
+ */
+@font-face {
+  font-family: 'Pyidaungsu';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/Pyidaungsu-1.8.3_Regular.woff2') format('woff2');
+  unicode-range: U+1000-109F, U+A9E0-A9FF, U+AA60-AA7F;
+}
+
+@font-face {
+  font-family: 'Pyidaungsu';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/Pyidaungsu-1.8.3_Bold.woff2') format('woff2');
+  unicode-range: U+1000-109F, U+A9E0-A9FF, U+AA60-AA7F;
+}
+
 @theme {
   /*
-   * Sans: self-hosted Ubuntu (@fontsource/ubuntu, imported in main.tsx; weights 400/500/700)
-   * with system fallbacks. Mono: system stack. No third-party font requests (privacy-first).
+   * Sans: self-hosted Ubuntu (@fontsource/ubuntu, imported in main.tsx; weights 400/500/700),
+   * then Pyidaungsu for Myanmar characters, then system fallbacks. Mono: system monospace stack,
+   * then Pyidaungsu so Burmese typed in monospace editors renders consistently. No third-party
+   * font requests (privacy-first).
    */
   --font-sans:
-    'Ubuntu', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
-    sans-serif;
+    'Ubuntu', 'Pyidaungsu', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
   --font-mono:
     ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Menlo, Consolas,
-    'Liberation Mono', monospace;
+    'Liberation Mono', 'Pyidaungsu', monospace;
 }
 
 /*
