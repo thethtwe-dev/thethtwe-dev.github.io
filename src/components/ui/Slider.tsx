@@ -1,10 +1,10 @@
-import { type ComponentProps, type CSSProperties, type ReactNode, useId } from 'react';
+import { type ComponentProps, type ReactNode, useId, useLayoutEffect, useRef } from 'react';
 
 import { cn } from '@/utils/cn';
 
 export interface SliderProps extends Omit<
   ComponentProps<'input'>,
-  'type' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'step' | 'children'
+  'type' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'step' | 'children' | 'ref'
 > {
   value: number;
   onValueChange: (value: number) => void;
@@ -31,9 +31,16 @@ export function Slider({
 }: SliderProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
+  const inputRef = useRef<HTMLInputElement>(null);
   const fillPercent =
     max > min ? Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100)) : 0;
   const formatted = formatValue(value);
+
+  // The track fill is a CSS custom property set through the CSSOM (allowed by the CSP),
+  // never a `style` attribute — see "CSP & styling" in CLAUDE.md.
+  useLayoutEffect(() => {
+    inputRef.current?.style.setProperty('--range-fill', `${fillPercent}%`);
+  }, [fillPercent]);
 
   return (
     <div className={cn('flex flex-col gap-2', className)}>
@@ -47,6 +54,7 @@ export function Slider({
       </div>
       <input
         {...props}
+        ref={inputRef}
         id={inputId}
         type="range"
         min={min}
@@ -57,7 +65,6 @@ export function Slider({
         onChange={(event) => {
           onValueChange(event.currentTarget.valueAsNumber);
         }}
-        style={{ '--range-fill': `${fillPercent}%` } as CSSProperties}
         className="range"
       />
     </div>

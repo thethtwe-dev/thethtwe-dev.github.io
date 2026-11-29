@@ -1,4 +1,5 @@
 import { TOOL_CATEGORIES } from './categories';
+import { secretGeneratorTool } from './secret-generator/meta';
 import type { ToolCategory, ToolDefinition } from './types';
 
 /**
@@ -6,9 +7,7 @@ import type { ToolCategory, ToolDefinition } from './types';
  * the home page grid and search. Register each tool's definition here; see
  * CLAUDE.md → "Adding a new tool".
  */
-export const toolRegistry: readonly ToolDefinition[] = [
-  // e.g. passwordGeneratorTool, (imported from './password-generator/meta')
-];
+export const toolRegistry: readonly ToolDefinition[] = [secretGeneratorTool];
 
 /** Lowercase kebab-case: `json-formatter`, `uuid-v4`. */
 export const TOOL_SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

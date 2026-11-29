@@ -54,6 +54,17 @@ describe('toolRegistry', () => {
       expect(isToolCategory(tool.category)).toBe(true);
     }
   });
+
+  it('lazy-loads a component for every registered tool', async () => {
+    for (const tool of toolRegistry) {
+      const module = await tool.load();
+      expect(typeof module.default).toBe('function');
+    }
+  });
+
+  it('registers the Secret Generator', () => {
+    expect(getToolBySlug('secret-generator')?.name).toBe('Secret Generator');
+  });
 });
 
 describe('categories', () => {

@@ -48,7 +48,8 @@ src/
   components/
     layout/                    App chrome: AppLayout, ToolLayout, ThemeToggle, PrivacyBadge
     ui/                        Reusable, accessible primitives (Button, Card, Badge, CopyButton,
-                               Tabs, Toggle, Slider, GitHubIcon, buttonVariants)
+                               Tabs [keeps inactive panels mounted], Toggle, Slider, GitHubIcon,
+                               buttonVariants)
   config/site.ts               Site metadata (name, tagline, URLs)
   hooks/                       Cross-cutting React hooks (useDocumentTitle)
   pages/                       HomePage, NotFoundPage, ErrorPage (route error boundary)
@@ -59,7 +60,10 @@ src/
     registry.ts                toolRegistry[] + getToolBySlug / getToolsByCategory / searchTools /
                                countToolsByCategory / validateRegistry
     <slug>/                    One folder per tool (see "Adding a new tool")
-  utils/                       Pure helpers: cn.ts (clsx + tailwind-merge), clipboard.ts
+    secret-generator/          Tool #1 — passwords, passphrases, API keys, tokens (reference
+                               implementation of the tool structure below)
+  utils/                       Helpers: cn.ts (clsx + tailwind-merge), clipboard.ts,
+                               dom.ts (isTextEntryTarget for single-key shortcuts)
 ```
 
 ### Data flow
@@ -81,7 +85,8 @@ tools/<slug> →  components/ui, utils, hooks
 - `components/ui` MUST NOT import from `tools/`, `pages/`, `app/` or `components/layout`.
 - A tool MUST NOT import from another tool. Shared logic moves to `src/utils/` (pure) or
   `src/components/ui/` (UI) once a second tool needs it — not before.
-- `utils/` is framework-free, pure TypeScript (except `clipboard.ts`, which wraps a browser API).
+- `utils/` is framework-free TypeScript (`clipboard.ts` and `dom.ts` wrap browser APIs).
+- Inside a tool, `logic/` MUST NOT import React or anything from `components/`.
 
 ### GitHub Pages specifics
 
@@ -108,10 +113,15 @@ tools/<slug> →  components/ui, utils, hooks
    `thethtwe-tools:<slug>:` key, wrapped in try/catch.
 6. **No `eval`, `new Function`, `dangerouslySetInnerHTML` or `innerHTML` with user input.**
    Render user content as text.
-7. **No logging of user data** (`console.*` with inputs/outputs). Errors are logged locally only.
-8. External links: `target="_blank"` MUST include `rel="noopener noreferrer"`.
-9. New dependencies MUST be justified (prefer platform APIs), MIT-compatible, actively
-   maintained, and free of network side effects.
+7. **CSP & styling:** production CSP is `style-src 'self'`. **No `style` props in JSX**
+   (ESLint-enforced). Use Tailwind classes — discrete classes for meters/bars. For a truly
+   continuous value, set a CSS custom property through the CSSOM from an effect via a ref
+   (`el.style.setProperty('--x', …)`, CSP-safe; see `Slider.tsx`). Verify every tool in
+   `npm run preview` with zero console CSP violations.
+8. **No logging of user data** (`console.*` with inputs/outputs). Errors are logged locally only.
+9. External links: `target="_blank"` MUST include `rel="noopener noreferrer"`.
+10. New dependencies MUST be justified (prefer platform APIs), MIT-compatible, actively
+    maintained, and free of network side effects.
 
 ## Coding standards
 
@@ -126,8 +136,11 @@ tools/<slug> →  components/ui, utils, hooks
   extend `ComponentProps<'element'>` for primitives and forward `className` through `cn()`.
   A `.tsx` file exports components only (React Refresh rule) — put hooks, constants and
   helpers in a sibling `.ts` file (see `theme.ts`, `buttonVariants.ts`).
-- **State:** keep logic pure and outside components (`src/tools/<slug>/logic.ts`), test it
+- **State:** keep logic pure and outside components (`src/tools/<slug>/logic/`), test it
   directly, and keep components thin. No global state library.
+- **Keyboard shortcuts:** single-key shortcuts listen on `window`, MUST ignore events from
+  text-entry targets (`isTextEntryTarget`) and events with ⌘/Ctrl/Alt held, and only the
+  active view may listen (see `secret-generator/hooks/useRegenerateShortcut.ts`).
 - **Effects:** avoid effects for derived state; compute during render or `useMemo`. Never call
   impure functions (`Date.now()`, `crypto.*`) during render — do it in event handlers or
   initialisers.
@@ -144,7 +157,7 @@ tools/<slug> →  components/ui, utils, hooks
   zero clutter. One accent colour (emerald). No gradients-for-decoration, no stock imagery.
 - **Semantic tokens only.** Use `bg-canvas`, `bg-surface`, `bg-surface-muted`, `border-border`,
   `border-border-strong`, `text-fg`, `text-fg-muted`, `text-fg-subtle`, `text-accent`,
-  `bg-accent`/`text-accent-fg`, `text-danger`. Never raw palette classes (`zinc-800`), never
+  `bg-accent`/`text-accent-fg`, `text-danger`, `text-warning`. Never raw palette classes (`zinc-800`), never
   `dark:` overrides for colours — tokens already switch with the theme. Add new tokens to
   `src/index.css` for both `:root` and `.dark`.
 - **Monospace** (`font-mono`) for code, keys, hashes, generated values, counts and slugs;
@@ -169,9 +182,11 @@ tools/<slug> →  components/ui, utils, hooks
    src/tools/<slug>/
      meta.ts              ToolDefinition (exported const, e.g. `passwordGeneratorTool`)
      <ToolName>.tsx       default-exported page component (rendered inside ToolLayout)
-     logic.ts             pure, framework-free logic
-     logic.test.ts        unit tests for logic.ts
+     <ToolName>.test.tsx  component interaction test
+     logic/               pure, framework-free modules + co-located *.test.ts
+                          (a single logic.ts is fine for small tools)
      components/          (optional) tool-private components
+     hooks/               (optional) tool-private hooks
    ```
 3. **Write `meta.ts`:**
    ```ts
@@ -194,7 +209,7 @@ tools/<slug> →  components/ui, utils, hooks
    breadcrumb or privacy badge — `ToolLayout` provides them. Follow the security rules above.
 5. **Register it:** import the definition in `src/tools/registry.ts` and add it to
    `toolRegistry`. (Add a category in `types.ts` + `categories.ts` only if none fits.)
-6. **Test:** unit-test `logic.ts` (edge cases, invalid input, Web Crypto usage); add a small
+6. **Test:** unit-test `logic/` (edge cases, invalid input, Web Crypto usage); add a small
    component test for the main interaction if it has non-trivial UI state.
 7. **Verify:** `npm run check` passes with zero warnings; manually check `/tools/<slug>` in
    `npm run dev` **and** `npm run preview` (production CSP), in dark and light themes, at

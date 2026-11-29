@@ -28,6 +28,7 @@
   --accent: oklch(0.508 0.118 165.6);
   --accent-fg: oklch(0.985 0 0);
   --danger: oklch(0.55 0.22 27);
+  --warning: oklch(0.6 0.15 65);
 }
 
 .dark {
@@ -42,6 +43,7 @@
   --accent: oklch(0.79 0.16 163);
   --accent-fg: oklch(0.17 0.03 165);
   --danger: oklch(0.7 0.19 22);
+  --warning: oklch(0.82 0.15 80);
 }
 
 @theme inline {
@@ -56,6 +58,7 @@
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
   --color-danger: var(--danger);
+  --color-warning: var(--warning);
 }
 
 @layer base {

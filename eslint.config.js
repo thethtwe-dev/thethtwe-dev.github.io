@@ -35,6 +35,14 @@ export default defineConfig([
       ],
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
       'no-eval': 'error',
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'JSXAttribute[name.name="style"]',
+          message:
+            "Inline style props are not allowed (CSP style-src 'self'). Use Tailwind classes; for dynamic values set a CSS custom property via a ref (see Slider.tsx).",
+        },
+      ],
       'no-restricted-properties': [
         'error',
         {

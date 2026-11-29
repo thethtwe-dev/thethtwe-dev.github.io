@@ -7,21 +7,12 @@ import { buttonVariants } from '@/components/ui/buttonVariants';
 import { GitHubIcon } from '@/components/ui/GitHubIcon';
 import { siteConfig } from '@/config/site';
 import { cn } from '@/utils/cn';
+import { isTextEntryTarget } from '@/utils/dom';
 
 import { PrivacyBadge } from './PrivacyBadge';
 import { ThemeToggle } from './ThemeToggle';
 
 const CURRENT_YEAR = new Date().getFullYear();
-
-function isTypingTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  return (
-    target.isContentEditable ||
-    target instanceof HTMLInputElement ||
-    target instanceof HTMLTextAreaElement ||
-    target instanceof HTMLSelectElement
-  );
-}
 
 /** Navigate home (keeping any active filters) and focus the tool search input. */
 function useOpenSearch(): () => void {
@@ -64,7 +55,7 @@ function SiteHeader() {
     function onKeyDown(event: KeyboardEvent) {
       const isSlash = event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey;
       const isModK = event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey);
-      if (!isModK && (!isSlash || isTypingTarget(event.target))) return;
+      if (!isModK && (!isSlash || isTextEntryTarget(event.target))) return;
       event.preventDefault();
       openSearch();
     }
