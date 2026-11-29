@@ -78,6 +78,7 @@ src/
                                files.ts (safe download names, file type checks),
                                rational.ts (exact BigInt decimals for money and units),
                                entities.ts (HTML character references, no DOM parsing),
+                               color.ts (hex parsing, WCAG luminance and contrast),
                                time.ts (formatRelative)
 ```
 

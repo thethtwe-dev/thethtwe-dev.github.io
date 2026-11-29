@@ -8,7 +8,9 @@ import { ContentForm } from './components/ContentForm';
 import { COLOR_PRESETS, MODE_OPTIONS, type PngSize } from './components/options';
 import { QrPreview } from './components/QrPreview';
 import { StyleOptions } from './components/StyleOptions';
-import { assessColors, normalizeHexColor, parseHexColor } from './logic/contrast';
+import { normalizeHexColor, parseHexColor } from '@/utils/color';
+
+import { assessColors } from './logic/contrast';
 import {
   buildWifiPayload,
   checkEmail,
