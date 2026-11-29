@@ -41,6 +41,10 @@ maintained fork) if a bug or security issue appears.
 public/
   favicon.svg
   theme-init.js                Pre-paint theme script (classic script; keep in sync with src/app/theme.ts)
+  manifest.webmanifest         PWA manifest (name, colours, icons, Notepad shortcut)
+  icon-192.png, icon-512.png   PWA icons (PNG renders of favicon.svg)
+  icon-maskable-512.png        Maskable icon: full-bleed background, glyph inside the safe zone
+  apple-touch-icon.png         180×180 home-screen icon for iOS
 src/
   main.tsx                     Entry: mounts <App/>, imports index.css
   index.css                    Tailwind import, design tokens (light + .dark), base styles
@@ -50,6 +54,7 @@ src/
     ThemeProvider.tsx          dark | light | system; default dark; persisted in localStorage
     theme.ts                   Theme types, context, useTheme()
     search.ts                  "Focus search" navigation state shared by header + home page
+    serviceWorker.ts           Registers /sw.js (production only) for install + offline use
   components/
     layout/                    App chrome: AppLayout, ToolLayout, ThemeToggle, PrivacyBadge
     ui/                        Reusable, accessible primitives (Button, Card, Badge, CopyButton,
@@ -60,7 +65,7 @@ src/
                                fieldStyles [shared field classes + SENSITIVE_FIELD_PROPS])
   config/site.ts               Site metadata (name, tagline, URLs)
   hooks/                       Cross-cutting React hooks (useDocumentTitle, useAsync, useNow,
-                               useRevokeObjectUrls)
+                               useRevokeObjectUrls, useOnline)
   pages/                       HomePage, NotFoundPage, ErrorPage (route error boundary)
   test/setup.ts                Vitest setup (jest-dom matchers, matchMedia mock, cleanup)
   tools/
@@ -111,6 +116,31 @@ tools/<slug> →  components/ui, utils, hooks
   (Vite plugin in `vite.config.ts`); React Router then resolves the route client-side.
 - Deployment is the official Pages Actions flow. Repo **Settings → Pages → Source** must be
   **GitHub Actions**.
+
+### PWA (installable, works offline)
+
+Zero-dependency — no Workbox or PWA plugin.
+
+- `public/manifest.webmanifest` + icons, linked from `index.html` (with `apple-touch-icon` and
+  the `theme-color` metas). Icons are PNG renders of `favicon.svg`; regenerate them if it changes.
+- The `serviceWorker()` plugin in `vite.config.ts` writes `dist/sw.js` after each build:
+  a cache named `thethtwe-tools-<hash of every built file>` (each deployment gets a fresh cache;
+  `activate` deletes older `thethtwe-tools-*` caches and claims clients), pre-caching only the
+  app shell (index.html, entry JS/CSS and their static imports, Ubuntu `.woff2`, manifest,
+  favicon, `icon-192.png`, `theme-init.js`). Navigations are network-first with the cached `index.html` as the
+  offline fallback; hashed `/assets/*` are cache-first and cached on first use, so tool chunks
+  (and pdf-lib) are only stored once a tool has been opened. It only handles same-origin GET.
+- `src/app/serviceWorker.ts` registers it from `main.tsx` when `import.meta.env.PROD` — never
+  in `vite dev` or Vitest. On a first visit, once the worker takes control, it re-fetches the
+  chunks already loaded (from the HTTP cache, through the worker) so the open tool works offline.
+  Tools never opened on a device are not available offline; the route error page says so
+  when the browser is offline.
+- A new worker waits until every tab of the old version is closed (no `skipWaiting`), so a
+  running page never loses the chunks it was built with.
+- The CSP needs no change (`worker-src 'self'` covers `/sw.js`; `connect-src` stays `'self'`).
+  Never cache or proxy cross-origin requests in the worker.
+- Test offline support in `npm run preview` (Chrome DevTools → Application → Service workers,
+  then Network → Offline).
 
 ## Security & privacy rules (MUST)
 

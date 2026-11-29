@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { App } from '@/app/App';
+import { registerServiceWorker } from '@/app/serviceWorker';
 
 // Self-hosted Ubuntu (latin subset, 400/500/700) — bundled into dist/assets by Vite, so the
 // browser only ever fetches fonts from our own origin (CSP font-src 'self'). Import before
@@ -21,3 +22,6 @@ createRoot(rootElement).render(
     <App />
   </StrictMode>,
 );
+
+// Installable + offline (see vite.config.ts). Production only: never in `vite dev` or Vitest.
+if (import.meta.env.PROD) registerServiceWorker();
