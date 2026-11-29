@@ -18,7 +18,11 @@ function renderHome(initialEntry = '/') {
 describe('HomePage', () => {
   it('renders the hero, search and a card linking to every registered tool', () => {
     renderHome();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/stay in your browser/i);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Fast web tools that stay in your browser.',
+    );
+    expect(screen.getByText(/everyday tasks and development/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^files & media/i })).toBeInTheDocument();
     expect(screen.getByRole('searchbox', { name: /search tools/i })).toBeInTheDocument();
     for (const tool of toolRegistry) {
       expect(screen.getByRole('link', { name: new RegExp(tool.name) })).toHaveAttribute(

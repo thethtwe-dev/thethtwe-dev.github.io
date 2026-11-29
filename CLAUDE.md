@@ -1,6 +1,6 @@
 # ThetHtwe Tools — Project Guide
 
-Privacy-first, 100% client-side developer tools hub, deployed as a static site to GitHub Pages
+Privacy-first, 100% client-side tools hub (developer and everyday tools), deployed as a static site to GitHub Pages
 at <https://thethtwe-dev.github.io> (user site, served from `/`).
 
 Read this file before changing anything. Rules marked **MUST** are enforced in review; several

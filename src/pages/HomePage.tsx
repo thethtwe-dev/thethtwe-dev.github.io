@@ -10,7 +10,7 @@ import { Card } from '@/components/ui/Card';
 import { GitHubIcon } from '@/components/ui/GitHubIcon';
 import { siteConfig } from '@/config/site';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
-import { isToolCategory, TOOL_CATEGORIES, TOOL_CATEGORY_LIST } from '@/tools/categories';
+import { isToolCategory, TOOL_CATEGORY_LIST } from '@/tools/categories';
 import {
   countToolsByCategory,
   getToolsByCategory,
@@ -31,7 +31,7 @@ function Hero() {
           <span className="text-accent">~/tools</span> $ ls --privacy-first
         </p>
         <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-balance text-fg sm:text-5xl">
-          Developer tools that stay in <span className="text-accent">your browser</span>.
+          Fast web tools that stay in <span className="text-accent">your browser</span>.
         </h1>
         <p className="mt-5 max-w-2xl text-base text-pretty text-fg-muted sm:text-lg">
           {siteConfig.description}
@@ -74,7 +74,7 @@ function ToolCard({ tool }: { tool: ToolDefinition }) {
       <h3 className="mt-4 font-semibold tracking-tight text-fg">{tool.name}</h3>
       <p className="mt-1.5 line-clamp-2 text-sm text-fg-muted">{tool.description}</p>
       <p className="mt-auto pt-4 font-mono text-xs text-fg-subtle">
-        {TOOL_CATEGORIES[tool.category].label.toLowerCase()}/{tool.slug}
+        {tool.category}/{tool.slug}
       </p>
     </Link>
   );
@@ -202,7 +202,7 @@ function NoResults({ onReset }: { onReset: () => void }) {
 }
 
 export function HomePage() {
-  useDocumentTitle(`${siteConfig.name} — Privacy-first developer tools`);
+  useDocumentTitle(`${siteConfig.name} — Privacy-first tools that run in your browser`);
 
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();

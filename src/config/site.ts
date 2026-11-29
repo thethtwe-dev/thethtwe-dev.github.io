@@ -12,9 +12,9 @@ export interface SiteConfig {
 
 export const siteConfig = {
   name: 'ThetHtwe Tools',
-  tagline: 'Privacy-first developer tools that run entirely in your browser.',
+  tagline: 'Fast, privacy-first web tools that run entirely in your browser.',
   description:
-    'A growing collection of fast, focused developer utilities. 100% client-side — no tracking, no accounts, nothing uploaded.',
+    'Privacy-first tools for everyday tasks and development. 100% client-side — no tracking, no accounts, nothing uploaded.',
   url: 'https://thethtwe-dev.github.io',
   github: {
     username: 'thethtwe-dev',

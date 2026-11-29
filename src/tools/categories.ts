@@ -1,4 +1,4 @@
-import { ArrowLeftRight, Binary, Braces, Dices, ShieldCheck, Type } from 'lucide-react';
+import { ArrowLeftRight, Binary, Braces, Dices, FolderOpen, ShieldCheck, Type } from 'lucide-react';
 
 import type { ToolCategory, ToolCategoryMeta } from './types';
 
@@ -42,6 +42,12 @@ export const TOOL_CATEGORIES: Readonly<Record<ToolCategory, ToolCategoryMeta>> =
     label: 'Text',
     description: 'Case conversion, counting, diffing and regex helpers.',
     icon: Type,
+  },
+  files: {
+    id: 'files',
+    label: 'Files & Media',
+    description: 'Compress images, merge or split PDFs and convert files locally.',
+    icon: FolderOpen,
   },
 };
 
