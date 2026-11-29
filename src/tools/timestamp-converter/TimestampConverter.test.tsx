@@ -13,7 +13,7 @@ const T = String(Date.UTC(2026, 10, 29, 12) / 1000); // 2026-11-29T12:00:00Z
 function setup() {
   const user = userEvent.setup();
   render(<TimestampConverter />);
-  const input = () => screen.getByRole('textbox', { name: /timestamp or date/i });
+  const input = () => screen.getByRole<HTMLInputElement>('textbox', { name: /timestamp or date/i });
   async function enter(value: string) {
     await user.clear(input());
     await user.type(input(), value);
@@ -45,8 +45,13 @@ describe('TimestampConverter', () => {
   });
 
   it('starts at "now" and converts ISO input to every format', async () => {
+    const before = Math.floor(Date.now() / 1000);
     const { input, enter, output } = setup();
-    expect(input()).toHaveValue(String(Math.floor(Date.now() / 1000)));
+    const after = Math.floor(Date.now() / 1000);
+    // The clock can cross a second boundary between rendering and this check.
+    const initial = Number(input().value);
+    expect(initial).toBeGreaterThanOrEqual(before);
+    expect(initial).toBeLessThanOrEqual(after);
 
     await enter('2026-11-29T12:00:00.250Z');
     expect(screen.getByText('ISO 8601 (UTC)', { selector: 'p' })).toBeInTheDocument();
