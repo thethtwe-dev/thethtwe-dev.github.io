@@ -1,5 +1,6 @@
 import { base64EncoderTool } from './base64-encoder/meta';
 import { TOOL_CATEGORIES } from './categories';
+import { colorToolsTool } from './color-tools/meta';
 import { hashGeneratorTool } from './hash-generator/meta';
 import { imageOptimizerTool } from './image-optimizer/meta';
 import { invoiceMakerTool } from './invoice-maker/meta';
@@ -37,6 +38,7 @@ export const toolRegistry: readonly ToolDefinition[] = [
   unitConverterTool,
   invoiceMakerTool,
   base64EncoderTool,
+  colorToolsTool,
 ];
 
 /** Lowercase kebab-case: `json-formatter`, `uuid-v4`. */
