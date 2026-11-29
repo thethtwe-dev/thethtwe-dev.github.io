@@ -103,3 +103,14 @@ export function decodeBytes(text: string, format: ByteFormat): Bytes {
       return fromBase64Url(text.trim());
   }
 }
+
+export type DecodeBytesResult = { ok: true; bytes: Bytes } | { ok: false; error: string };
+
+/** `decodeBytes` that returns a readable error instead of throwing (for live form input). */
+export function tryDecodeBytes(text: string, format: ByteFormat): DecodeBytesResult {
+  try {
+    return { ok: true, bytes: decodeBytes(text, format) };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : 'Invalid input.' };
+  }
+}

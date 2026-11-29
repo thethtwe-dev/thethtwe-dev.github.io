@@ -67,7 +67,8 @@ src/
                                implementation of the tool structure below)
   utils/                       Helpers: cn.ts (clsx + tailwind-merge), clipboard.ts,
                                dom.ts (isTextEntryTarget for single-key shortcuts),
-                               encoding.ts (UTF-8 / hex / Base64 / Base64URL, strict decoders)
+                               encoding.ts (UTF-8 / hex / Base64 / Base64URL, strict decoders,
+                               tryDecodeBytes), format.ts (formatBytes)
 ```
 
 ### Data flow

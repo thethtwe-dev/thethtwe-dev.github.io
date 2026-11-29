@@ -8,8 +8,8 @@ import {
   BYTE_FORMAT_LABELS,
   type ByteFormat,
   type Bytes,
-  decodeBytes,
   toHex,
+  tryDecodeBytes,
 } from '@/utils/encoding';
 
 import type { DecodedJwt } from '../logic/decode';
@@ -30,14 +30,11 @@ interface SignatureCardProps {
 
 function parseKey(secret: string, format: ByteFormat): { key: Bytes | null; error: string | null } {
   if (secret === '') return { key: null, error: null };
-  try {
-    const key = decodeBytes(secret, format);
-    return key.length === 0
-      ? { key: null, error: 'The secret decodes to zero bytes.' }
-      : { key, error: null };
-  } catch (error) {
-    return { key: null, error: error instanceof Error ? error.message : 'Invalid secret.' };
-  }
+  const decoded = tryDecodeBytes(secret, format);
+  if (!decoded.ok) return { key: null, error: decoded.error };
+  return decoded.bytes.length === 0
+    ? { key: null, error: 'The secret decodes to zero bytes.' }
+    : { key: decoded.bytes, error: null };
 }
 
 function HmacVerification({

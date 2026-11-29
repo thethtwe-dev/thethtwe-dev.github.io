@@ -8,6 +8,7 @@ import {
   toBase64,
   toBase64Url,
   toHex,
+  tryDecodeBytes,
   utf8Decode,
   utf8Encode,
 } from './encoding';
@@ -91,5 +92,15 @@ describe('decodeBytes', () => {
     expect(decodeBytes('aGk', 'base64url')).toEqual(bytes(0x68, 0x69));
     // UTF-8 text is taken literally, including spaces.
     expect(Array.from(decodeBytes(' a ', 'utf8'))).toEqual([0x20, 0x61, 0x20]);
+  });
+});
+
+describe('tryDecodeBytes', () => {
+  it('returns bytes or a readable error', () => {
+    expect(tryDecodeBytes('6869', 'hex')).toMatchObject({ ok: true });
+    expect(tryDecodeBytes('zz', 'hex')).toEqual({
+      ok: false,
+      error: 'Hex may only contain 0-9 and a-f.',
+    });
   });
 });
