@@ -1,0 +1,179 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode: `.dark` on <html> is managed by ThemeProvider + public/theme-init.js. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* System font stacks only — no third-party font requests (privacy-first). */
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:
+    ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Menlo, Consolas,
+    'Liberation Mono', monospace;
+}
+
+/*
+ * Semantic design tokens. Components use these (bg-canvas, bg-surface, text-fg-muted,
+ * border-border, text-accent, ...) — never raw palette colours like zinc-800.
+ */
+:root {
+  --canvas: oklch(0.985 0.002 286);
+  --surface: oklch(1 0 0);
+  --surface-muted: oklch(0.962 0.003 286);
+  --border: oklch(0.912 0.004 286);
+  --border-strong: oklch(0.84 0.006 286);
+  --fg: oklch(0.21 0.006 286);
+  --fg-muted: oklch(0.46 0.014 286);
+  --fg-subtle: oklch(0.6 0.012 286);
+  --accent: oklch(0.508 0.118 165.6);
+  --accent-fg: oklch(0.985 0 0);
+  --danger: oklch(0.55 0.22 27);
+}
+
+.dark {
+  --canvas: oklch(0.13 0.004 286);
+  --surface: oklch(0.17 0.005 286);
+  --surface-muted: oklch(0.21 0.006 286);
+  --border: oklch(0.265 0.006 286);
+  --border-strong: oklch(0.35 0.008 286);
+  --fg: oklch(0.97 0.002 286);
+  --fg-muted: oklch(0.72 0.012 286);
+  --fg-subtle: oklch(0.56 0.012 286);
+  --accent: oklch(0.79 0.16 163);
+  --accent-fg: oklch(0.17 0.03 165);
+  --danger: oklch(0.7 0.19 22);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-danger: var(--danger);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-accent) 30%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Subtle engineering-grid backdrop for hero sections. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--color-border) 70%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-border) 70%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 35%, transparent 100%);
+}
+
+/* Styled native range input (see components/ui/Slider.tsx). Fill is driven by --range-fill. */
+@layer components {
+  .range {
+    --range-fill: 0%;
+    appearance: none;
+    width: 100%;
+    height: 1.25rem;
+    background: transparent;
+    cursor: pointer;
+  }
+  .range:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .range:focus-visible {
+    outline: none;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      var(--color-accent) var(--range-fill),
+      var(--color-border) var(--range-fill)
+    );
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+    border-radius: 9999px;
+    border: 2px solid var(--color-accent);
+    background: var(--color-surface);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+    transition: box-shadow 150ms;
+  }
+  .range:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 35%, transparent);
+  }
+  .range::-moz-range-track {
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--color-border);
+  }
+  .range::-moz-range-progress {
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--color-accent);
+  }
+  .range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    border: 2px solid var(--color-accent);
+    background: var(--color-surface);
+  }
+  .range:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 35%, transparent);
+  }
+}
