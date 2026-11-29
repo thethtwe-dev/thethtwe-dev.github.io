@@ -1,0 +1,34 @@
+import { fromBase64 } from '@/utils/encoding';
+
+/**
+ * Tiny real images for tests (generated with macOS `sips`; see the commit that added them).
+ * - `TINY_PNG`: 3×2 RGBA PNG.
+ * - `ROTATED_JPEG`: 4×3 baseline JPEG with an EXIF APP1 (Orientation = 6, Make = "LeakCam"),
+ *   a COM segment ("secret comment") and bytes appended after EOI, like the secondary images
+ *   phones store there.
+ */
+export const TINY_PNG = fromBase64(
+  'iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAYAAACddGYaAAAAG0lEQVR42mNgaGA48R+IQTQDQ4MDkONwAkQDAH/lCm' +
+    '+cx77xAAAAAElFTkSuQmCC',
+);
+
+export const ROTATED_JPEG = fromBase64(
+  '/9j/4QA2RXhpZgAASUkqAAgAAAACAA8BAgAIAAAAJgAAABIBAwABAAAABgAAAAAAAABMZWFrQ2FtAP/+ABBzZWNyZX' +
+    'QgY29tbWVudP/gABBKRklGAAEBAABIAEgAAP/hAExFeGlmAABNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAADoAEA' +
+    'AwAAAAEAAQAAoAIABAAAAAEAAAAEoAMABAAAAAEAAAADAAAAAP/tADhQaG90b3Nob3AgMy4wADhCSU0EBAAAAAAAAD' +
+    'hCSU0EJQAAAAAAENQdjNmPALIE6YAJmOz4Qn7/wAARCAADAAQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAA' +
+    'AAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2' +
+    'JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWW' +
+    'l5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAw' +
+    'EBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEI' +
+    'FEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eH' +
+    'l6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP0' +
+    '9fb3+Pn6/9sAQwACAgICAgIDAgIDBQMDAwUGBQUFBQYIBgYGBgYICggICAgICAoKCgoKCgoKDAwMDAwMDg4ODg4PDw' +
+    '8PDw8PDw8P/9sAQwECAgIEBAQHBAQHEAsJCxAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ' +
+    'EBAQEBAQEBAQ/90ABAAB/9oADAMBAAIRAxEAPwDwfwn8OvBH9iQ/8SeD8j7e9dJ/wrrwR/0B4PyP+NaHhP8A5AkP+f' +
+    'Sukr6bE5rivaS/ey3f2mfLZHnWM+pUP30vhj9p9l5n/9lUUkFJTElORy1TRUNPTkRBUlktSU1BR0UtRXhpZg==',
+);
+
+export function containsAscii(bytes: Uint8Array, text: string): boolean {
+  return new TextDecoder('latin1').decode(bytes).includes(text);
+}

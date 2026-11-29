@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { createLimiter } from './limit';
-import { baseName, computeSavings, outputFileName, sanitizeFileName } from './output';
+import { computeSavings, outputFileName } from './output';
 import { canvasFits, computeTargetSize, parseDimension, type ResizeOptions } from './resize';
 import { isAcceptedImage, MAX_FILE_BYTES, MAX_FILES, validateImageFiles } from './validate';
 
@@ -96,9 +96,6 @@ describe('output naming and savings', () => {
     expect(outputFileName('a/b\\c:d*?.png', 'webp')).toBe('a-b-c-d---optimized.webp');
     expect(outputFileName('.png', 'webp')).toBe('png-optimized.webp');
     expect(outputFileName('...', 'webp')).toBe('image-optimized.webp');
-    expect(baseName('.env')).toBe('.env');
-    expect(sanitizeFileName('  ', 'fallback')).toBe('fallback');
-    expect(sanitizeFileName('tab\there\u0000.', 'x')).toBe('tab-here-');
   });
 
   it('computes savings and flags larger outputs', () => {

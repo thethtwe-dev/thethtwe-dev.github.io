@@ -26,8 +26,11 @@ Vite 8 · React 19 · TypeScript 6 (`strict`, `noUncheckedIndexedAccess`) · Tai
 (CSS-first config in `src/index.css`) · `react-router-dom` v7 (data router) · `lucide-react` ·
 ESLint 10 flat config (`typescript-eslint` strict-type-checked, React Hooks, React Refresh) ·
 Prettier (+ Tailwind class sorting) · Vitest + Testing Library · self-hosted Ubuntu font
-(`@fontsource/ubuntu`) · `uqr` (QR encoding; zero dependencies, MIT) — the only runtime
-library a tool uses.
+(`@fontsource/ubuntu`) · tool libraries: `uqr` (QR encoding; zero dependencies, MIT) and
+`pdf-lib` (PDF Studio; MIT). Tool libraries MUST only be imported from that tool's code, and a
+heavy one belongs behind a dynamic `import()` (see `pdf-studio/loadEngine.ts`) so it is its own
+lazy chunk. pdf-lib has had no release since 2021: it is stable, but re-evaluate (e.g. a
+maintained fork) if a bug or security issue appears.
 
 > `typescript` is pinned to `~6.0` because `typescript-eslint` does not yet support TS 7.
 
@@ -71,6 +74,7 @@ src/
                                dom.ts (isTextEntryTarget for single-key shortcuts),
                                encoding.ts (UTF-8 / hex / Base64 / Base64URL, strict decoders,
                                tryDecodeBytes), format.ts (formatBytes), download.ts (Blob downloads),
+                               files.ts (safe download names, file type checks),
                                time.ts (formatRelative)
 ```
 

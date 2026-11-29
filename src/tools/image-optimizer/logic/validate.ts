@@ -1,3 +1,4 @@
+import { type FileLike, matchesFileType } from '@/utils/files';
 import { formatBytes } from '@/utils/format';
 
 export const ACCEPTED_TYPES = [
@@ -17,23 +18,13 @@ export const ACCEPT_ATTRIBUTE = [...ACCEPTED_TYPES, ...ACCEPTED_EXTENSIONS].join
 export const MAX_FILES = 20;
 export const MAX_FILE_BYTES = 50 * 1024 ** 2;
 
-export interface FileLike {
-  name: string;
-  type: string;
-  size: number;
-}
-
 export interface Rejected {
   name: string;
   reason: string;
 }
 
-/** Some browsers report an empty MIME type (e.g. for AVIF); fall back to the extension. */
 export function isAcceptedImage(file: FileLike): boolean {
-  if ((ACCEPTED_TYPES as readonly string[]).includes(file.type)) return true;
-  if (file.type !== '') return false;
-  const lower = file.name.toLowerCase();
-  return ACCEPTED_EXTENSIONS.some((extension) => lower.endsWith(extension));
+  return matchesFileType(file, ACCEPTED_TYPES, ACCEPTED_EXTENSIONS);
 }
 
 /** Split incoming files into accepted ones and rejections with a reason, respecting the batch limit. */
