@@ -25,7 +25,8 @@ are also enforced by lint, tests or the CSP.
 Vite 8 · React 19 · TypeScript 6 (`strict`, `noUncheckedIndexedAccess`) · Tailwind CSS v4
 (CSS-first config in `src/index.css`) · `react-router-dom` v7 (data router) · `lucide-react` ·
 ESLint 10 flat config (`typescript-eslint` strict-type-checked, React Hooks, React Refresh) ·
-Prettier (+ Tailwind class sorting) · Vitest + Testing Library.
+Prettier (+ Tailwind class sorting) · Vitest + Testing Library · self-hosted Ubuntu font
+(`@fontsource/ubuntu`).
 
 > `typescript` is pinned to `~6.0` because `typescript-eslint` does not yet support TS 7.
 
@@ -98,7 +99,9 @@ tools/<slug> →  components/ui, utils, hooks
 ## Security & privacy rules (MUST)
 
 1. **100% client-side.** No backend, no analytics, no telemetry, no third-party scripts, fonts,
-   CDNs or images. All assets are bundled or in `public/`.
+   CDNs or images. All assets are bundled or in `public/`. Fonts are self-hosted via
+   `@fontsource/*` packages (bundled into `dist/assets/`) — never Google Fonts or another CDN;
+   the CSP keeps `font-src 'self'`.
 2. **No network calls with user data.** The production CSP (`vite.config.ts`) sets
    `connect-src 'self'`; do not loosen it. If a tool genuinely needs a network resource,
    stop and discuss first.
@@ -160,8 +163,13 @@ tools/<slug> →  components/ui, utils, hooks
   `bg-accent`/`text-accent-fg`, `text-danger`, `text-warning`. Never raw palette classes (`zinc-800`), never
   `dark:` overrides for colours — tokens already switch with the theme. Add new tokens to
   `src/index.css` for both `:root` and `.dark`.
-- **Monospace** (`font-mono`) for code, keys, hashes, generated values, counts and slugs;
-  sans for prose. Use `tabular-nums` for changing numbers.
+- **Typography:** `--font-sans` is self-hosted **Ubuntu** (`@fontsource/ubuntu`, latin subset,
+  weights 400/500/700, imported in `src/main.tsx`) with system sans fallbacks — zero external
+  font requests. Ubuntu has no 600 face: `font-semibold` resolves to the real Ubuntu Bold (700),
+  not a synthesized bold. Use only `font-normal`, `font-medium`, `font-semibold`/`font-bold`;
+  importing more weights or subsets needs a reason (each adds ~30 kB).
+- **Monospace** (`font-mono`, system stack) for code, keys, hashes, generated values, counts and
+  slugs; sans for prose. Use `tabular-nums` for changing numbers.
 - **Reuse primitives** from `components/ui` before writing new markup. Buttons that navigate
   are links styled with `buttonVariants()`.
 - **Accessibility (MUST):** every control has a visible label or `aria-label`; full keyboard
