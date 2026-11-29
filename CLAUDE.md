@@ -52,7 +52,8 @@ src/
     ui/                        Reusable, accessible primitives (Button, Card, Badge, CopyButton,
                                Tabs [keeps inactive panels mounted], Toggle, Slider, TextField,
                                TextArea, SecretField [masked + reveal], OptionGroup [radio
-                               segmented control], Alert, CodeBlock, GitHubIcon, buttonVariants,
+                               segmented control], Alert, CodeBlock, DropZone [drag-and-drop +
+                               keyboard file picker], GitHubIcon, buttonVariants,
                                fieldStyles [shared field classes + SENSITIVE_FIELD_PROPS])
   config/site.ts               Site metadata (name, tagline, URLs)
   hooks/                       Cross-cutting React hooks (useDocumentTitle, useAsync, useNow)

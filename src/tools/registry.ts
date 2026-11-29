@@ -1,5 +1,6 @@
 import { TOOL_CATEGORIES } from './categories';
 import { hashGeneratorTool } from './hash-generator/meta';
+import { imageOptimizerTool } from './image-optimizer/meta';
 import { jsonStudioTool } from './json-studio/meta';
 import { jwtInspectorTool } from './jwt-inspector/meta';
 import { qrGeneratorTool } from './qr-generator/meta';
@@ -23,6 +24,7 @@ export const toolRegistry: readonly ToolDefinition[] = [
   timestampConverterTool,
   textDiffTool,
   regexTesterTool,
+  imageOptimizerTool,
 ];
 
 /** Lowercase kebab-case: `json-formatter`, `uuid-v4`. */
