@@ -9,20 +9,27 @@ export type AsyncState<T> =
 type Settled<T> = { key: string; ok: true; value: T } | { key: string; ok: false; error: unknown };
 
 /**
- * Run an async computation (e.g. `crypto.subtle`) whenever `key` changes, and expose its result.
+ * Run an async computation (e.g. `crypto.subtle`, a Web Worker) whenever `key` changes, and
+ * expose its result.
  *
  * `key` must uniquely identify the inputs `run` reads; pass `null` to stay idle. Results for
  * superseded keys are discarded, so out-of-order resolutions can never show a stale answer
- * as current. No state is set synchronously inside the effect.
+ * as current, and the `AbortSignal` passed to `run` fires when the key changes or the
+ * component unmounts (use it to cancel workers or timers). No state is set synchronously
+ * inside the effect.
  */
-export function useAsync<T>(key: string | null, run: () => Promise<T>): AsyncState<T> {
+export function useAsync<T>(
+  key: string | null,
+  run: (signal: AbortSignal) => Promise<T>,
+): AsyncState<T> {
   const [settled, setSettled] = useState<Settled<T> | null>(null);
   const execute = useEffectEvent(run);
 
   useEffect(() => {
     if (key === null) return;
     let cancelled = false;
-    execute().then(
+    const controller = new AbortController();
+    execute(controller.signal).then(
       (value) => {
         if (!cancelled) setSettled({ key, ok: true, value });
       },
@@ -32,6 +39,7 @@ export function useAsync<T>(key: string | null, run: () => Promise<T>): AsyncSta
     );
     return () => {
       cancelled = true;
+      controller.abort();
     };
   }, [key]);
 

@@ -79,6 +79,10 @@ export default defineConfig({
     target: 'es2022',
     sourcemap: false,
   },
+  // Module workers (e.g. the regex tester's sandbox) are emitted as ES modules from 'self'.
+  worker: {
+    format: 'es',
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],

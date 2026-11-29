@@ -3,6 +3,7 @@ import { hashGeneratorTool } from './hash-generator/meta';
 import { jsonStudioTool } from './json-studio/meta';
 import { jwtInspectorTool } from './jwt-inspector/meta';
 import { qrGeneratorTool } from './qr-generator/meta';
+import { regexTesterTool } from './regex-tester/meta';
 import { secretGeneratorTool } from './secret-generator/meta';
 import { textDiffTool } from './text-diff/meta';
 import { timestampConverterTool } from './timestamp-converter/meta';
@@ -21,6 +22,7 @@ export const toolRegistry: readonly ToolDefinition[] = [
   qrGeneratorTool,
   timestampConverterTool,
   textDiffTool,
+  regexTesterTool,
 ];
 
 /** Lowercase kebab-case: `json-formatter`, `uuid-v4`. */

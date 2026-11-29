@@ -17,6 +17,22 @@ function deferred<T>() {
 }
 
 describe('useAsync', () => {
+  it('aborts the previous run when the key changes and on unmount', () => {
+    const signals: AbortSignal[] = [];
+    const { rerender, unmount } = renderHook(
+      ({ key }) =>
+        useAsync(key, (signal) => {
+          signals.push(signal);
+          return new Promise<never>(() => undefined);
+        }),
+      { initialProps: { key: 'a' } },
+    );
+    rerender({ key: 'b' });
+    expect(signals.map((signal) => signal.aborted)).toEqual([true, false]);
+    unmount();
+    expect(signals[1]?.aborted).toBe(true);
+  });
+
   it('is idle for a null key', () => {
     const { result } = renderHook(() => useAsync(null, () => Promise.resolve(1)));
     expect(result.current).toEqual({ status: 'idle' });

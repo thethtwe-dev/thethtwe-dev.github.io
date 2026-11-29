@@ -155,7 +155,13 @@ tools/<slug> →  components/ui, utils, hooks
   initialisers.
 - **Async results from inputs** (e.g. `crypto.subtle` digests/verification): use
   `useAsync(key, run)` from `src/hooks/useAsync.ts`, where `key` uniquely identifies the inputs.
-  It discards superseded results, so a slow promise can never overwrite a newer answer.
+  It discards superseded results, so a slow promise can never overwrite a newer answer, and
+  passes an `AbortSignal` that fires when the key changes or the component unmounts.
+- **Potentially unbounded work on user input** (e.g. running user-supplied regexes) MUST run
+  in a module Web Worker (`new Worker(new URL(…), { type: 'module' })`) with a hard timeout
+  that terminates the worker — see `regex-tester/runner.ts`. Keep the actual logic pure in
+  `logic/` so it is unit-tested without a Worker; inject the worker factory to test
+  timeout/abort paths.
 - **Sensitive inputs** (secrets, tokens, passwords, messages): use `TextField` / `TextArea` /
   `SecretField`, which apply `SENSITIVE_FIELD_PROPS` (no spellcheck — some browsers send it to a
   cloud service — no autocorrect/autofill, password-manager opt-outs). Secrets use
