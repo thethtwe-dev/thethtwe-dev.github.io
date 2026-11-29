@@ -9,6 +9,7 @@ import { regexTesterTool } from './regex-tester/meta';
 import { secretGeneratorTool } from './secret-generator/meta';
 import { textDiffTool } from './text-diff/meta';
 import { timestampConverterTool } from './timestamp-converter/meta';
+import { wordCounterTool } from './word-counter/meta';
 import type { ToolCategory, ToolDefinition } from './types';
 
 /**
@@ -27,6 +28,7 @@ export const toolRegistry: readonly ToolDefinition[] = [
   regexTesterTool,
   imageOptimizerTool,
   pdfStudioTool,
+  wordCounterTool,
 ];
 
 /** Lowercase kebab-case: `json-formatter`, `uuid-v4`. */
