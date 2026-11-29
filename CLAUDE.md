@@ -50,9 +50,11 @@ src/
     layout/                    App chrome: AppLayout, ToolLayout, ThemeToggle, PrivacyBadge
     ui/                        Reusable, accessible primitives (Button, Card, Badge, CopyButton,
                                Tabs [keeps inactive panels mounted], Toggle, Slider, TextField,
-                               OptionGroup [radio segmented control], GitHubIcon, buttonVariants)
+                               TextArea, SecretField [masked + reveal], OptionGroup [radio
+                               segmented control], Alert, CodeBlock, GitHubIcon, buttonVariants,
+                               fieldStyles [shared field classes + SENSITIVE_FIELD_PROPS])
   config/site.ts               Site metadata (name, tagline, URLs)
-  hooks/                       Cross-cutting React hooks (useDocumentTitle)
+  hooks/                       Cross-cutting React hooks (useDocumentTitle, useAsync)
   pages/                       HomePage, NotFoundPage, ErrorPage (route error boundary)
   test/setup.ts                Vitest setup (jest-dom matchers, matchMedia mock, cleanup)
   tools/
@@ -148,6 +150,13 @@ tools/<slug> →  components/ui, utils, hooks
 - **Effects:** avoid effects for derived state; compute during render or `useMemo`. Never call
   impure functions (`Date.now()`, `crypto.*`) during render — do it in event handlers or
   initialisers.
+- **Async results from inputs** (e.g. `crypto.subtle` digests/verification): use
+  `useAsync(key, run)` from `src/hooks/useAsync.ts`, where `key` uniquely identifies the inputs.
+  It discards superseded results, so a slow promise can never overwrite a newer answer.
+- **Sensitive inputs** (secrets, tokens, passwords, messages): use `TextField` / `TextArea` /
+  `SecretField`, which apply `SENSITIVE_FIELD_PROPS` (no spellcheck — some browsers send it to a
+  cloud service — no autocorrect/autofill, password-manager opt-outs). Secrets use
+  `SecretField` (masked by default).
 - **Naming:** `PascalCase.tsx` for components, `camelCase.ts` for modules, kebab-case for tool
   slugs/folders, `SCREAMING_SNAKE_CASE` for module-level constants.
 - **Tests:** co-located `*.test.ts(x)`. Every tool MUST have unit tests for its pure logic;

@@ -2,15 +2,26 @@ import { type ComponentProps, type ReactNode, useId } from 'react';
 
 import { cn } from '@/utils/cn';
 
+import { fieldClasses, SENSITIVE_FIELD_PROPS } from './fieldStyles';
+
 export interface TextFieldProps extends Omit<ComponentProps<'input'>, 'id' | 'children'> {
   label: ReactNode;
   hint?: ReactNode;
   /** Error message; replaces the hint and marks the field invalid. */
   error?: string | null;
+  /** Use the monospace font (default) — set false for prose-like values. */
+  mono?: boolean;
 }
 
-/** Labelled monospace text input with hint / inline validation message. */
-export function TextField({ label, hint, error, className, ...props }: TextFieldProps) {
+/** Labelled text input with hint / inline validation message. */
+export function TextField({
+  label,
+  hint,
+  error,
+  mono = true,
+  className,
+  ...props
+}: TextFieldProps) {
   const id = useId();
   const messageId = `${id}-message`;
   const message = error ?? hint;
@@ -22,16 +33,12 @@ export function TextField({ label, hint, error, className, ...props }: TextField
       </label>
       <input
         type="text"
-        autoComplete="off"
-        spellCheck={false}
+        {...SENSITIVE_FIELD_PROPS}
         {...props}
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={message ? messageId : undefined}
-        className={cn(
-          'h-9 w-full rounded-lg border bg-surface px-3 font-mono text-sm text-fg shadow-xs transition-colors placeholder:text-fg-subtle hover:border-border-strong focus-visible:border-accent',
-          error ? 'border-danger' : 'border-border',
-        )}
+        className={cn('h-9 px-3', fieldClasses({ error: Boolean(error), mono }))}
       />
       {message && (
         <p id={messageId} className={cn('text-xs', error ? 'text-danger' : 'text-fg-muted')}>
