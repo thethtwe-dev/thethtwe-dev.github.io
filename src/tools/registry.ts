@@ -4,6 +4,7 @@ import { jsonStudioTool } from './json-studio/meta';
 import { jwtInspectorTool } from './jwt-inspector/meta';
 import { qrGeneratorTool } from './qr-generator/meta';
 import { secretGeneratorTool } from './secret-generator/meta';
+import { textDiffTool } from './text-diff/meta';
 import { timestampConverterTool } from './timestamp-converter/meta';
 import type { ToolCategory, ToolDefinition } from './types';
 
@@ -19,6 +20,7 @@ export const toolRegistry: readonly ToolDefinition[] = [
   jsonStudioTool,
   qrGeneratorTool,
   timestampConverterTool,
+  textDiffTool,
 ];
 
 /** Lowercase kebab-case: `json-formatter`, `uuid-v4`. */

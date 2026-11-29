@@ -190,7 +190,10 @@ tools/<slug> →  components/ui, utils, hooks
   (`role="status"`/`aria-live`); colour is never the only signal; respect
   `prefers-reduced-motion` (global rule in `index.css`).
 - **Responsive:** mobile-first; test at 360px wide and desktop. Page containers use
-  `mx-auto max-w-6xl px-4 sm:px-6` (tools: `max-w-5xl`, provided by `ToolLayout`).
+  `mx-auto max-w-6xl px-4 sm:px-6` (tools: `max-w-5xl`, provided by `ToolLayout`). Wide content
+  scrolls inside its own `overflow-x-auto` box, never the page. Such a box MUST also be
+  `relative`: `sr-only` text is `position: absolute`, and without a positioned ancestor it
+  escapes the scroll box and widens the page (see `text-diff/components/DiffViews.tsx`).
 - **Tool UX:** results update live as inputs change (no "Submit" unless the work is expensive);
   sensible defaults so the tool is useful on first paint; every output has a `CopyButton`;
   clear inline validation messages; no modals unless unavoidable.
