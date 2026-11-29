@@ -242,7 +242,7 @@ Zero-dependency — no Workbox or PWA plugin.
   font requests. Ubuntu has no 600 face: `font-semibold` resolves to the real Ubuntu Bold (700),
   not a synthesized bold. Use only `font-normal`, `font-medium`, `font-semibold`/`font-bold`;
   importing more weights or subsets needs a reason (each adds ~30 kB).
-- **Myanmar script** renders in self-hosted **Pyidaungsu 1.8.3** (SIL OFL 1.1; WOFF2 400/700 in
+- **Myanmar script** renders in self-hosted **Pyidaungsu 2.5.3** (SIL OFL 1.1; WOFF2 400/700 in
   `src/assets/fonts/` with `OFL.txt` and a provenance README). Its `@font-face` rules in
   `src/index.css` use `unicode-range: U+1000-109F, U+A9E0-A9FF, U+AA60-AA7F`, and it sits second
   in `--font-sans` (after Ubuntu) and last before `monospace` in `--font-mono`, so Burmese is
@@ -250,10 +250,9 @@ Zero-dependency — no Workbox or PWA plugin.
   is only downloaded when a page shows Myanmar text (the service worker pre-caches it for
   offline use). `font-medium` uses Regular and `font-semibold`/`font-bold` use Bold. Mark
   Burmese snippets with `lang="my"`. Never use `local()` for it (version drift, fingerprinting).
-  Pyidaungsu 1.8.3 shapes Myanmar only through the optional `liga`/`clig` features, which
-  browsers drop under letter-spacing (`tracking-*`), so `--default-font-feature-settings` in
-  `@theme` requests them explicitly. Never set `font-variant-ligatures: none` or a
-  `font-feature-settings` without `liga`/`clig` on anything that can show Burmese.
+  2.5.3 shapes Burmese with the standard OpenType Myanmar features (`mym2`), which browsers
+  always apply; don't go back to 1.x, which relies on optional ligatures that letter-spacing
+  (`tracking-*`) switches off.
 - **Monospace** (`font-mono`, system stack) for code, keys, hashes, generated values, counts and
   slugs; sans for prose. Use `tabular-nums` for changing numbers.
 - **Reuse primitives** from `components/ui` before writing new markup. Buttons that navigate

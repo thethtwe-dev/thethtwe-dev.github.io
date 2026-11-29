@@ -4,16 +4,18 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Myanmar script: self-hosted Pyidaungsu 1.8.3 (SIL OFL 1.1; see src/assets/fonts/README.md).
- * unicode-range limits it to the Myanmar blocks, so it is only downloaded for pages with Burmese
- * text and never replaces Ubuntu or the monospace faces for Latin text, digits or code.
+ * Myanmar script: self-hosted Pyidaungsu 2.5.3 (SIL OFL 1.1; see src/assets/fonts/README.md),
+ * which shapes Burmese with the standard OpenType Myanmar features (mym2), so it renders
+ * correctly with letter-spacing too. unicode-range limits it to the Myanmar blocks, so it is only
+ * downloaded for pages with Burmese text and never replaces Ubuntu or the monospace faces for
+ * Latin text, digits or code.
  */
 @font-face {
   font-family: 'Pyidaungsu';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('./assets/fonts/Pyidaungsu-1.8.3_Regular.woff2') format('woff2');
+  src: url('./assets/fonts/Pyidaungsu-2.5.3_Regular.woff2') format('woff2');
   unicode-range: U+1000-109F, U+A9E0-A9FF, U+AA60-AA7F;
 }
 
@@ -22,7 +24,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('./assets/fonts/Pyidaungsu-1.8.3_Bold.woff2') format('woff2');
+  src: url('./assets/fonts/Pyidaungsu-2.5.3_Bold.woff2') format('woff2');
   unicode-range: U+1000-109F, U+A9E0-A9FF, U+AA60-AA7F;
 }
 
@@ -39,15 +41,6 @@
   --font-mono:
     ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Menlo, Consolas,
     'Liberation Mono', 'Pyidaungsu', monospace;
-  /*
-   * Pyidaungsu 1.8.3 does all of its Myanmar shaping (vowel reordering, medials, stacked
-   * consonants) with the optional 'liga'/'clig' features. Browsers switch those off wherever
-   * letter-spacing is non-zero (every tracking-* class), which scrambles Burmese — unless they are
-   * requested explicitly. Tailwind's preflight applies these on html and code/pre; form controls
-   * inherit them.
-   */
-  --default-font-feature-settings: 'liga' 1, 'clig' 1;
-  --default-mono-font-feature-settings: 'liga' 1, 'clig' 1;
 }
 
 /*

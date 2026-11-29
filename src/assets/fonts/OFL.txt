@@ -1,8 +1,15 @@
-Pyidaungsu 1.8.3 ("Version 1.083"), Regular and Bold, by MCF (Myanmar Computer Federation),
+Pyidaungsu 2.5.3 ("Version 2.053"), Regular and Bold, by MCF (Myanmar Computer Federation),
 designed by Sun Tun. Converted to WOFF2 without other changes (see README.md).
 
-Copyright (c) 2016 by MCF. All rights reserved.
+Copyright (c) 2014 by MCF. All rights reserved. (Regular)
+Copyright (c) 2016 by MCF. All rights reserved. (Bold)
 Pyidaungsu is a trademark of MCF.
+
+MCF distributes Pyidaungsu 2.x with this licence (Pyidaungsu2.0/OFL.txt in
+https://github.com/mcfnlp/Pyidaungsu), whose notice reads:
+
+Copyright (c) 2014, Danh Hong (www.khmertype.org),
+with Reserved Font Name Myanmar Yinmar.
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL
