@@ -1,4 +1,13 @@
-import { ArrowLeftRight, Binary, Braces, Dices, FolderOpen, ShieldCheck, Type } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  Binary,
+  Braces,
+  Calculator,
+  Dices,
+  FolderOpen,
+  ShieldCheck,
+  Type,
+} from 'lucide-react';
 
 import type { ToolCategory, ToolCategoryMeta } from './types';
 
@@ -48,6 +57,12 @@ export const TOOL_CATEGORIES: Readonly<Record<ToolCategory, ToolCategoryMeta>> =
     label: 'Files & Media',
     description: 'Compress images, merge or split PDFs and convert files locally.',
     icon: FolderOpen,
+  },
+  calculators: {
+    id: 'calculators',
+    label: 'Calculators',
+    description: 'Percentages and everyday math with exact decimal arithmetic.',
+    icon: Calculator,
   },
 };
 

@@ -6,7 +6,14 @@ import type { ComponentType } from 'react';
  * 1. add the id here, 2. add its metadata in `categories.ts` (enforced by the compiler).
  */
 export type ToolCategory =
-  'generators' | 'security' | 'encoding' | 'formatting' | 'converters' | 'text' | 'files';
+  | 'generators'
+  | 'security'
+  | 'encoding'
+  | 'formatting'
+  | 'converters'
+  | 'text'
+  | 'files'
+  | 'calculators';
 
 export interface ToolCategoryMeta {
   readonly id: ToolCategory;

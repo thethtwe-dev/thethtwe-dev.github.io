@@ -7,6 +7,7 @@ import { invoiceMakerTool } from './invoice-maker/meta';
 import { jsonStudioTool } from './json-studio/meta';
 import { jwtInspectorTool } from './jwt-inspector/meta';
 import { pdfStudioTool } from './pdf-studio/meta';
+import { percentageCalculatorTool } from './percentage-calculator/meta';
 import { qrGeneratorTool } from './qr-generator/meta';
 import { regexTesterTool } from './regex-tester/meta';
 import { secretGeneratorTool } from './secret-generator/meta';
@@ -39,6 +40,7 @@ export const toolRegistry: readonly ToolDefinition[] = [
   invoiceMakerTool,
   base64EncoderTool,
   colorToolsTool,
+  percentageCalculatorTool,
 ];
 
 /** Lowercase kebab-case: `json-formatter`, `uuid-v4`. */
