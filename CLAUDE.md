@@ -68,7 +68,7 @@ src/
   utils/                       Helpers: cn.ts (clsx + tailwind-merge), clipboard.ts,
                                dom.ts (isTextEntryTarget for single-key shortcuts),
                                encoding.ts (UTF-8 / hex / Base64 / Base64URL, strict decoders,
-                               tryDecodeBytes), format.ts (formatBytes)
+                               tryDecodeBytes), format.ts (formatBytes), download.ts (Blob downloads)
 ```
 
 ### Data flow
