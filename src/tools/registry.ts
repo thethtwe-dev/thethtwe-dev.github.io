@@ -9,6 +9,7 @@ import { regexTesterTool } from './regex-tester/meta';
 import { secretGeneratorTool } from './secret-generator/meta';
 import { textDiffTool } from './text-diff/meta';
 import { timestampConverterTool } from './timestamp-converter/meta';
+import { unitConverterTool } from './unit-converter/meta';
 import { wordCounterTool } from './word-counter/meta';
 import { zawgyiUnicodeTool } from './zawgyi-unicode/meta';
 import type { ToolCategory, ToolDefinition } from './types';
@@ -31,6 +32,7 @@ export const toolRegistry: readonly ToolDefinition[] = [
   pdfStudioTool,
   wordCounterTool,
   zawgyiUnicodeTool,
+  unitConverterTool,
 ];
 
 /** Lowercase kebab-case: `json-formatter`, `uuid-v4`. */
