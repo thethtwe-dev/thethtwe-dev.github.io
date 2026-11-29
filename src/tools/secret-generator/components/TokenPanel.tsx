@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { type Option, OptionGroup } from '@/components/ui/OptionGroup';
 import { Slider } from '@/components/ui/Slider';
 
 import { useGenerator } from '../hooks/useGenerator';
@@ -20,7 +21,6 @@ import type { PanelProps } from '../types';
 import { EntropyMeter } from './EntropyMeter';
 import { EnvOptions } from './EnvOptions';
 import { GeneratorLayout } from './GeneratorLayout';
-import { type Option, OptionGroup } from './OptionGroup';
 import { OutputCard } from './OutputCard';
 import { QuantitySlider } from './QuantitySlider';
 

@@ -1,6 +1,5 @@
+import { TextField } from '@/components/ui/TextField';
 import { Toggle } from '@/components/ui/Toggle';
-
-import { TextField } from './TextField';
 
 interface EnvOptionsProps {
   enabled: boolean;

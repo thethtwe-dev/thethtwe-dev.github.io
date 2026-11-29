@@ -1,3 +1,4 @@
+import { type Option, OptionGroup } from '@/components/ui/OptionGroup';
 import { Slider } from '@/components/ui/Slider';
 import { Toggle } from '@/components/ui/Toggle';
 
@@ -15,7 +16,6 @@ import { WORDLIST } from '../logic/wordlist';
 import type { PanelProps } from '../types';
 import { EntropyMeter } from './EntropyMeter';
 import { GeneratorLayout } from './GeneratorLayout';
-import { type Option, OptionGroup } from './OptionGroup';
 import { OutputCard } from './OutputCard';
 import { QuantitySlider } from './QuantitySlider';
 

@@ -1,5 +1,7 @@
 import { generateBatch } from './batch';
-import { encodeBytes, toBase64Url, toHex } from './encoding';
+import { toBase64Url, toHex } from '@/utils/encoding';
+
+import { encodeBytes } from './encoding';
 import { randomBytes, randomString } from './random';
 import { uuidV4, uuidV7 } from './uuid';
 

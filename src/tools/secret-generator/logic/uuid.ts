@@ -1,4 +1,5 @@
-import { toHex } from './encoding';
+import { toHex } from '@/utils/encoding';
+
 import { randomBytes, randomInt } from './random';
 
 const MAX_UNIX_MS = 2 ** 48 - 1;

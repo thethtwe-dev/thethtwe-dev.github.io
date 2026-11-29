@@ -1,31 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import {
-  BASE62_ALPHABET,
-  base62Length,
-  encodeBytes,
-  encodedLength,
-  toBase62,
-  toBase64Url,
-  toHex,
-} from './encoding';
+import { BASE62_ALPHABET, base62Length, encodeBytes, encodedLength, toBase62 } from './encoding';
 
 const bytes = (...values: number[]) => new Uint8Array(values);
-
-describe('toHex', () => {
-  it('encodes lowercase, zero-padded', () => {
-    expect(toHex(bytes(0x00, 0x0f, 0xab, 0xff))).toBe('000fabff');
-    expect(toHex(bytes())).toBe('');
-  });
-});
-
-describe('toBase64Url', () => {
-  it('uses the URL-safe alphabet without padding', () => {
-    expect(toBase64Url(bytes(0xfb, 0xff))).toBe('-_8');
-    expect(toBase64Url(new TextEncoder().encode('hello'))).toBe('aGVsbG8');
-    expect(toBase64Url(bytes())).toBe('');
-  });
-});
 
 describe('toBase62', () => {
   it('encodes known values with fixed-width zero padding', () => {

@@ -1,20 +1,12 @@
-/** Byte → text encodings for secrets. Pure functions, no randomness. */
+/**
+ * Secret encodings (Base62 + dispatch). Generic hex/Base64URL live in `@/utils/encoding`.
+ * Pure functions, no randomness.
+ */
+import { toBase64Url, toHex } from '@/utils/encoding';
 
 export type SecretEncoding = 'base62' | 'base64url' | 'hex';
 
 export const BASE62_ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
-
-/** Lowercase hexadecimal, two characters per byte. */
-export function toHex(bytes: Uint8Array): string {
-  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
-}
-
-/** RFC 4648 §5 URL-safe Base64 without padding. */
-export function toBase64Url(bytes: Uint8Array): string {
-  let binary = '';
-  for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
 
 /** Fixed Base62 length for `byteLength` bytes: ⌈8·n / log2(62)⌉. */
 export function base62Length(byteLength: number): number {

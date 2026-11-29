@@ -1,4 +1,5 @@
 import { Slider } from '@/components/ui/Slider';
+import { TextField } from '@/components/ui/TextField';
 import { Toggle } from '@/components/ui/Toggle';
 
 import { useGenerator } from '../hooks/useGenerator';
@@ -20,7 +21,6 @@ import { EntropyMeter } from './EntropyMeter';
 import { GeneratorLayout } from './GeneratorLayout';
 import { OutputCard } from './OutputCard';
 import { QuantitySlider } from './QuantitySlider';
-import { TextField } from './TextField';
 
 const CHARSET_LABELS: Readonly<Record<CharsetKey, string>> = {
   uppercase: 'Uppercase',

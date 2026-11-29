@@ -49,8 +49,8 @@ src/
   components/
     layout/                    App chrome: AppLayout, ToolLayout, ThemeToggle, PrivacyBadge
     ui/                        Reusable, accessible primitives (Button, Card, Badge, CopyButton,
-                               Tabs [keeps inactive panels mounted], Toggle, Slider, GitHubIcon,
-                               buttonVariants)
+                               Tabs [keeps inactive panels mounted], Toggle, Slider, TextField,
+                               OptionGroup [radio segmented control], GitHubIcon, buttonVariants)
   config/site.ts               Site metadata (name, tagline, URLs)
   hooks/                       Cross-cutting React hooks (useDocumentTitle)
   pages/                       HomePage, NotFoundPage, ErrorPage (route error boundary)
@@ -64,7 +64,8 @@ src/
     secret-generator/          Tool #1 — passwords, passphrases, API keys, tokens (reference
                                implementation of the tool structure below)
   utils/                       Helpers: cn.ts (clsx + tailwind-merge), clipboard.ts,
-                               dom.ts (isTextEntryTarget for single-key shortcuts)
+                               dom.ts (isTextEntryTarget for single-key shortcuts),
+                               encoding.ts (UTF-8 / hex / Base64 / Base64URL, strict decoders)
 ```
 
 ### Data flow
