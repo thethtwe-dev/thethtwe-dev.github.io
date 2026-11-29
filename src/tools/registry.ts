@@ -10,6 +10,7 @@ import { secretGeneratorTool } from './secret-generator/meta';
 import { textDiffTool } from './text-diff/meta';
 import { timestampConverterTool } from './timestamp-converter/meta';
 import { wordCounterTool } from './word-counter/meta';
+import { zawgyiUnicodeTool } from './zawgyi-unicode/meta';
 import type { ToolCategory, ToolDefinition } from './types';
 
 /**
@@ -29,6 +30,7 @@ export const toolRegistry: readonly ToolDefinition[] = [
   imageOptimizerTool,
   pdfStudioTool,
   wordCounterTool,
+  zawgyiUnicodeTool,
 ];
 
 /** Lowercase kebab-case: `json-formatter`, `uuid-v4`. */

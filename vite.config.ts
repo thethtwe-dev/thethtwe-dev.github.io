@@ -78,6 +78,9 @@ export default defineConfig({
   build: {
     target: 'es2022',
     sourcemap: false,
+    // Keep /*! … */ and @license comments: vendored and bundled licences (Apache-2.0, MIT) ask
+    // for their notices to travel with the code.
+    rolldownOptions: { output: { comments: { legal: true } } },
   },
   // Module workers (e.g. the regex tester's sandbox) are emitted as ES modules from 'self'.
   worker: {

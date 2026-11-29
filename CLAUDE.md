@@ -136,6 +136,12 @@ tools/<slug> →  components/ui, utils, hooks
 9. External links: `target="_blank"` MUST include `rel="noopener noreferrer"`.
 10. New dependencies MUST be justified (prefer platform APIs), MIT-compatible, actively
     maintained, and free of network side effects.
+11. **Vendored code** (when a package is unusable as a dependency) lives in
+    `src/tools/<slug>/vendor/<name>/` with its full `LICENSE`, a `README.md` stating the exact
+    source version, files and modifications, and a test that runs the upstream test suite
+    against the port (see `zawgyi-unicode/vendor/myanmar-tools/`). Generated data is written
+    with `\uXXXX` escapes — no invisible characters in source. The build keeps legal comments
+    (`/*! … */`, `@license`; `vite.config.ts`) so licence notices ship with the code.
 
 ## Coding standards
 
