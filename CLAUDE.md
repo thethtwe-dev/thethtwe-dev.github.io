@@ -250,6 +250,10 @@ Zero-dependency — no Workbox or PWA plugin.
   is only downloaded when a page shows Myanmar text (the service worker pre-caches it for
   offline use). `font-medium` uses Regular and `font-semibold`/`font-bold` use Bold. Mark
   Burmese snippets with `lang="my"`. Never use `local()` for it (version drift, fingerprinting).
+  Pyidaungsu 1.8.3 shapes Myanmar only through the optional `liga`/`clig` features, which
+  browsers drop under letter-spacing (`tracking-*`), so `--default-font-feature-settings` in
+  `@theme` requests them explicitly. Never set `font-variant-ligatures: none` or a
+  `font-feature-settings` without `liga`/`clig` on anything that can show Burmese.
 - **Monospace** (`font-mono`, system stack) for code, keys, hashes, generated values, counts and
   slugs; sans for prose. Use `tabular-nums` for changing numbers.
 - **Reuse primitives** from `components/ui` before writing new markup. Buttons that navigate
