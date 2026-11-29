@@ -6,6 +6,7 @@ import { imageOptimizerTool } from './image-optimizer/meta';
 import { invoiceMakerTool } from './invoice-maker/meta';
 import { jsonStudioTool } from './json-studio/meta';
 import { jwtInspectorTool } from './jwt-inspector/meta';
+import { notepadTool } from './notepad/meta';
 import { pdfStudioTool } from './pdf-studio/meta';
 import { percentageCalculatorTool } from './percentage-calculator/meta';
 import { qrGeneratorTool } from './qr-generator/meta';
@@ -41,6 +42,7 @@ export const toolRegistry: readonly ToolDefinition[] = [
   base64EncoderTool,
   colorToolsTool,
   percentageCalculatorTool,
+  notepadTool,
 ];
 
 /** Lowercase kebab-case: `json-formatter`, `uuid-v4`. */

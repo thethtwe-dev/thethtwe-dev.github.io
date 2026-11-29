@@ -1,4 +1,4 @@
-import { graphemes, type SegmentOptions, sentenceCount, words } from './segment';
+import { graphemes, type SegmentOptions, sentenceCount, words } from '@/utils/segment';
 
 export const READING_WPM = 200;
 export const SPEAKING_WPM = 130;

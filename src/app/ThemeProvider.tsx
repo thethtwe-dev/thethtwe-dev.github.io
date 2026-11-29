@@ -46,7 +46,7 @@ function readStoredPreference(): ThemePreference {
 
 /**
  * System-aware theme provider. Defaults to dark; the preference (`dark` | `light` | `system`)
- * is persisted in localStorage — the only thing this app ever persists. When the preference
+ * is persisted in localStorage (see CLAUDE.md, security rule 5). When the preference
  * is `system`, the theme follows the OS setting live.
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {

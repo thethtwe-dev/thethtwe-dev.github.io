@@ -1,4 +1,4 @@
-import { type SegmentOptions, words } from './segment';
+import { type SegmentOptions, words } from '@/utils/segment';
 
 /**
  * Common English function words, hidden from Top Words when "Ignore common words" is on

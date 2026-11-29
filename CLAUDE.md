@@ -78,6 +78,7 @@ src/
                                files.ts (safe download names, file type checks),
                                rational.ts (exact BigInt decimals for money and units),
                                entities.ts (HTML character references, no DOM parsing),
+                               segment.ts (Unicode words / graphemes / sentences via Intl.Segmenter),
                                color.ts (hex parsing, WCAG luminance and contrast),
                                time.ts (formatRelative)
 ```
@@ -126,9 +127,17 @@ tools/<slug> →  components/ui, utils, hooks
 4. **Hashing / encryption MUST use `crypto.subtle`.** Never hand-roll crypto primitives.
 5. **Never persist sensitive inputs or outputs** (passwords, keys, tokens, secrets, hashes of
    secrets, decoded payloads) to `localStorage`, `sessionStorage`, IndexedDB, cookies, URLs or
-   query strings. Keep them in React state only. The only persisted value today is the theme
-   preference. Non-sensitive tool _settings_ (e.g. "length = 20") may be persisted under a
-   `thethtwe-tools:<slug>:` key, wrapped in try/catch.
+   query strings. Keep them in React state only. Non-sensitive tool _settings_ (e.g.
+   "length = 20") may be persisted under a `thethtwe-tools:<slug>:` key, wrapped in try/catch.
+   Persisted today: the theme preference, and Notepad's settings and drafts (below).
+   **The one exception for user text — Notepad (`thethtwe-tools:notepad:*`):** plain-text
+   scratchpad drafts the user writes on purpose are auto-saved to `localStorage` on this device
+   (`…:notes`; view settings in `…:settings`). It MUST stay user-controlled: a visible
+   "Auto-save in browser" toggle (on by default; off stops all writes and offers to delete the
+   stored copy), a two-click "Clear saved notes" wipe, a visible note advising against storing
+   passwords or secrets, every access wrapped in try/catch (a full quota is reported, never
+   thrown), and nothing is ever synced, sent or put in a URL. No other tool may store user
+   text; a new exception needs the same treatment and an entry here.
 6. **No `eval`, `new Function`, `dangerouslySetInnerHTML` or `innerHTML` with user input.**
    Render user content as text.
 7. **CSP & styling:** production CSP is `style-src 'self'`. **No `style` props in JSX**
