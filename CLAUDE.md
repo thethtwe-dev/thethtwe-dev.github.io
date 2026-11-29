@@ -55,11 +55,12 @@ src/
     ui/                        Reusable, accessible primitives (Button, Card, Badge, CopyButton,
                                Tabs [keeps inactive panels mounted], Toggle, Slider, TextField,
                                TextArea, SecretField [masked + reveal], OptionGroup [radio
-                               segmented control], Alert, CodeBlock, DropZone [drag-and-drop +
+                               segmented control], SelectField [labelled native select], Alert, CodeBlock, DropZone [drag-and-drop +
                                keyboard file picker], GitHubIcon, buttonVariants,
                                fieldStyles [shared field classes + SENSITIVE_FIELD_PROPS])
   config/site.ts               Site metadata (name, tagline, URLs)
-  hooks/                       Cross-cutting React hooks (useDocumentTitle, useAsync, useNow)
+  hooks/                       Cross-cutting React hooks (useDocumentTitle, useAsync, useNow,
+                               useRevokeObjectUrls)
   pages/                       HomePage, NotFoundPage, ErrorPage (route error boundary)
   test/setup.ts                Vitest setup (jest-dom matchers, matchMedia mock, cleanup)
   tools/
@@ -75,6 +76,7 @@ src/
                                encoding.ts (UTF-8 / hex / Base64 / Base64URL, strict decoders,
                                tryDecodeBytes), format.ts (formatBytes), download.ts (Blob downloads),
                                files.ts (safe download names, file type checks),
+                               rational.ts (exact BigInt decimals for money and units),
                                time.ts (formatRelative)
 ```
 
@@ -211,6 +213,10 @@ tools/<slug> →  components/ui, utils, hooks
   scrolls inside its own `overflow-x-auto` box, never the page. Such a box MUST also be
   `relative`: `sr-only` text is `position: absolute`, and without a positioned ancestor it
   escapes the scroll box and widens the page (see `text-diff/components/DiffViews.tsx`).
+- **Printing:** a tool that prints (e.g. Invoice Maker) renders its printable sheet into a
+  `<div data-print-root className="hidden print:block">` portal under `<body>`; the global
+  `@media print` rule in `index.css` then prints only that element. Printable paper uses the
+  `paper` / `ink` tokens, which are identical in both themes. Never add `style` props for print.
 - **Tool UX:** results update live as inputs change (no "Submit" unless the work is expensive);
   sensible defaults so the tool is useful on first paint; every output has a `CopyButton`;
   clear inline validation messages; no modals unless unavoidable.

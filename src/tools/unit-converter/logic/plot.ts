@@ -1,4 +1,4 @@
-import { div, mul, type Rational } from './rational';
+import { div, mul, type Rational } from '@/utils/rational';
 import { AREA_UNITS, LENGTH_UNITS } from './units';
 
 export type PlotUnit = 'ft' | 'm';

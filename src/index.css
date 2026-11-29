@@ -33,6 +33,12 @@
   --accent-fg: oklch(0.985 0 0);
   --danger: oklch(0.55 0.22 27);
   --warning: oklch(0.6 0.15 65);
+  /* Printable paper: identical in both themes so previews look exactly like the printout. */
+  --paper: oklch(1 0 0);
+  --paper-muted: oklch(0.97 0.002 286);
+  --paper-border: oklch(0.86 0.004 286);
+  --ink: oklch(0.2 0.006 286);
+  --ink-muted: oklch(0.45 0.012 286);
 }
 
 .dark {
@@ -48,6 +54,12 @@
   --accent-fg: oklch(0.17 0.03 165);
   --danger: oklch(0.7 0.19 22);
   --warning: oklch(0.82 0.15 80);
+  /* Printable paper: identical in both themes so previews look exactly like the printout. */
+  --paper: oklch(1 0 0);
+  --paper-muted: oklch(0.97 0.002 286);
+  --paper-border: oklch(0.86 0.004 286);
+  --ink: oklch(0.2 0.006 286);
+  --ink-muted: oklch(0.45 0.012 286);
 }
 
 @theme inline {
@@ -63,6 +75,11 @@
   --color-accent-fg: var(--accent-fg);
   --color-danger: var(--danger);
   --color-warning: var(--warning);
+  --color-paper: var(--paper);
+  --color-paper-muted: var(--paper-muted);
+  --color-paper-border: var(--paper-border);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
 }
 
 @layer base {
@@ -182,5 +199,24 @@
   }
   .range:focus-visible::-moz-range-thumb {
     box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 35%, transparent);
+  }
+}
+
+/*
+ * Printing: a page that renders a print root (an element with [data-print-root] mounted directly
+ * in <body>, e.g. the Invoice Maker's sheet) prints only that element — no header, footer or
+ * editor. Pages without a print root print normally.
+ */
+@media print {
+  body:has(> [data-print-root]) > :not([data-print-root]) {
+    display: none !important;
+  }
+
+  body:has(> [data-print-root]) {
+    background: var(--paper) !important;
+  }
+
+  @page {
+    margin: 14mm 12mm;
   }
 }

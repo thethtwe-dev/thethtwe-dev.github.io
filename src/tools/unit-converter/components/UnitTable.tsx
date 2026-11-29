@@ -1,11 +1,12 @@
 import { useState } from 'react';
 
 import { Card, CardContent } from '@/components/ui/Card';
+import { SelectField } from '@/components/ui/SelectField';
 import { TextField } from '@/components/ui/TextField';
 
 import { formatValue, plainValue } from '../logic/format';
 import { convert, type UnitCategory, type UnitDef, UNITS } from '../logic/units';
-import { ResultRow, SelectField } from './Fields';
+import { ResultRow } from './Fields';
 import { parseField } from './parse';
 
 interface UnitTableProps {

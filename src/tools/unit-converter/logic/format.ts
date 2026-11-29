@@ -1,4 +1,4 @@
-import { compare, dec, isInteger, isZero, type Rational, toFixedString } from './rational';
+import { compare, dec, isInteger, isZero, type Rational, toFixedString } from '@/utils/rational';
 
 /** Enough exact digits for 10 significant figures of anything above 1e-30. */
 const EXACT_DIGITS = 40;

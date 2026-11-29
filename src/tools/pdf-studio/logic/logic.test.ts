@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { LARGE_INPUT_BYTES, MAX_PDF_BYTES, moveItem, totalBytes, validateFiles } from './files';
+import { LARGE_INPUT_BYTES, MAX_PDF_BYTES, totalBytes, validateFiles } from './files';
 import { layoutImagePage, MAX_PAGE_SIDE, PAGE_SIZES } from './layout';
 import { describePages, pagesToKeep, parsePageRanges } from './ranges';
 
@@ -139,14 +139,9 @@ describe('validateFiles and helpers', () => {
     expect(rejected[0]?.reason).toMatch(/not a supported image/i);
   });
 
-  it('sums sizes and reorders items', () => {
+  it('sums sizes', () => {
     expect(totalBytes([file('a', '', LARGE_INPUT_BYTES), file('b', '', 1)])).toBe(
       LARGE_INPUT_BYTES + 1,
     );
-    expect(moveItem(['a', 'b', 'c'], 0, 1)).toEqual(['b', 'a', 'c']);
-    expect(moveItem(['a', 'b', 'c'], 2, -1)).toEqual(['a', 'c', 'b']);
-    const items = ['a', 'b'];
-    expect(moveItem(items, 0, -1)).toBe(items);
-    expect(moveItem(items, 1, 1)).toBe(items);
   });
 });

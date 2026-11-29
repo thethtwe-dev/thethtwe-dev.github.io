@@ -1,4 +1,4 @@
-import { isNegative, parseDecimal, type Rational } from '../logic/rational';
+import { isNegative, parseDecimal, type Rational } from '@/utils/rational';
 
 export interface Parsed {
   value: Rational | null;

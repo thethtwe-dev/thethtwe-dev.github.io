@@ -1,6 +1,7 @@
 import { TOOL_CATEGORIES } from './categories';
 import { hashGeneratorTool } from './hash-generator/meta';
 import { imageOptimizerTool } from './image-optimizer/meta';
+import { invoiceMakerTool } from './invoice-maker/meta';
 import { jsonStudioTool } from './json-studio/meta';
 import { jwtInspectorTool } from './jwt-inspector/meta';
 import { pdfStudioTool } from './pdf-studio/meta';
@@ -33,6 +34,7 @@ export const toolRegistry: readonly ToolDefinition[] = [
   wordCounterTool,
   zawgyiUnicodeTool,
   unitConverterTool,
+  invoiceMakerTool,
 ];
 
 /** Lowercase kebab-case: `json-formatter`, `uuid-v4`. */

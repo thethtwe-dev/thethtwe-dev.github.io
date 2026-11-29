@@ -1,9 +1,10 @@
 import { useState } from 'react';
 
 import { DropZone } from '@/components/ui/DropZone';
+import { moveItem } from '@/utils/array';
 import { formatBytes } from '@/utils/format';
 
-import { moveItem, PDF_ACCEPT, type Rejected, totalBytes, validateFiles } from '../logic/files';
+import { PDF_ACCEPT, type Rejected, totalBytes, validateFiles } from '../logic/files';
 import { loadEngine } from '../loadEngine';
 import { ExportControls } from './ExportControls';
 import { FileList } from './FileList';

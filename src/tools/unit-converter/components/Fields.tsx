@@ -1,36 +1,7 @@
-import { type ComponentProps, type ReactNode, useId } from 'react';
+import type { ReactNode } from 'react';
 
 import { CopyButton } from '@/components/ui/CopyButton';
-import { fieldClasses } from '@/components/ui/fieldStyles';
 import { cn } from '@/utils/cn';
-
-interface SelectFieldProps extends Omit<ComponentProps<'select'>, 'id' | 'children'> {
-  label: ReactNode;
-  options: readonly { value: string; label: string }[];
-}
-
-/** Labelled native `<select>` styled like the other fields. */
-export function SelectField({ label, options, className, ...props }: SelectFieldProps) {
-  const id = useId();
-  return (
-    <div className={cn('flex flex-col gap-1.5', className)}>
-      <label htmlFor={id} className="text-sm font-medium text-fg">
-        {label}
-      </label>
-      <select
-        id={id}
-        className={cn('h-9 cursor-pointer px-2', fieldClasses({ mono: false }))}
-        {...props}
-      >
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </div>
-  );
-}
 
 interface ResultRowProps {
   label: ReactNode;

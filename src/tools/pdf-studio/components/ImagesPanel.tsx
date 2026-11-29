@@ -1,12 +1,13 @@
 import { useState } from 'react';
 
 import { DropZone } from '@/components/ui/DropZone';
+import { moveItem } from '@/utils/array';
 import { OptionGroup } from '@/components/ui/OptionGroup';
 import { formatBytes } from '@/utils/format';
 
 import { prepareImage } from '../images';
-import { useRevokeObjectUrls } from '../hooks/useRevokeObjectUrls';
-import { IMAGE_ACCEPT, moveItem, type Rejected, totalBytes, validateFiles } from '../logic/files';
+import { useRevokeObjectUrls } from '@/hooks/useRevokeObjectUrls';
+import { IMAGE_ACCEPT, type Rejected, totalBytes, validateFiles } from '../logic/files';
 import {
   DEFAULT_PAGE_OPTIONS,
   type MarginOption,

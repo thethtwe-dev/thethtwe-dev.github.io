@@ -1,4 +1,4 @@
-import { add, dec, div, floor, fromInt, mul, type Rational, rational } from './rational';
+import { add, dec, div, floor, fromInt, mul, type Rational, rational } from '@/utils/rational';
 
 /**
  * Myanmar gold weights (ရွှေချိန်): 1 ကျပ်သား (kyattha) = 16 ပဲ (pe) = 128 ရွေး (yway).

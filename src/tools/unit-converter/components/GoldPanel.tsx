@@ -18,7 +18,7 @@ import {
   ywayText,
   ywayToGrams,
 } from '../logic/gold';
-import { div, fromInt, mul, ONE, type Rational, toFixedString } from '../logic/rational';
+import { div, fromInt, mul, ONE, type Rational, toFixedString } from '@/utils/rational';
 import { ResultRow } from './Fields';
 import { parseField } from './parse';
 

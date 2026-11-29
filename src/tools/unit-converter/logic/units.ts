@@ -1,4 +1,4 @@
-import { add, dec, div, mul, ONE, type Rational, sub } from './rational';
+import { add, dec, div, mul, ONE, type Rational, sub } from '@/utils/rational';
 
 export interface UnitDef {
   id: string;

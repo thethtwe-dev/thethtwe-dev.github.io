@@ -1,12 +1,13 @@
 import { useState } from 'react';
 
 import { Card, CardContent } from '@/components/ui/Card';
+import { SelectField } from '@/components/ui/SelectField';
 import { TextField } from '@/components/ui/TextField';
 
 import { formatValue, plainValue } from '../logic/format';
-import { isNegative } from '../logic/rational';
+import { isNegative } from '@/utils/rational';
 import { fromKelvin, TEMPERATURE_UNITS, type TemperatureUnit, toKelvin } from '../logic/units';
-import { ResultRow, SelectField } from './Fields';
+import { ResultRow } from './Fields';
 import { parseField } from './parse';
 
 export function TemperaturePanel() {
