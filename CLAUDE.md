@@ -26,7 +26,8 @@ Vite 8 · React 19 · TypeScript 6 (`strict`, `noUncheckedIndexedAccess`) · Tai
 (CSS-first config in `src/index.css`) · `react-router-dom` v7 (data router) · `lucide-react` ·
 ESLint 10 flat config (`typescript-eslint` strict-type-checked, React Hooks, React Refresh) ·
 Prettier (+ Tailwind class sorting) · Vitest + Testing Library · self-hosted Ubuntu font
-(`@fontsource/ubuntu`).
+(`@fontsource/ubuntu`) · `uqr` (QR encoding; zero dependencies, MIT) — the only runtime
+library a tool uses.
 
 > `typescript` is pinned to `~6.0` because `typescript-eslint` does not yet support TS 7.
 
@@ -65,7 +66,7 @@ src/
     <slug>/                    One folder per tool (see "Adding a new tool")
     secret-generator/          Tool #1 — passwords, passphrases, API keys, tokens (reference
                                implementation of the tool structure below)
-  utils/                       Helpers: cn.ts (clsx + tailwind-merge), clipboard.ts,
+  utils/                       Helpers: cn.ts (clsx + tailwind-merge), clipboard.ts (text + PNG),
                                dom.ts (isTextEntryTarget for single-key shortcuts),
                                encoding.ts (UTF-8 / hex / Base64 / Base64URL, strict decoders,
                                tryDecodeBytes), format.ts (formatBytes), download.ts (Blob downloads)

@@ -2,6 +2,7 @@ import { TOOL_CATEGORIES } from './categories';
 import { hashGeneratorTool } from './hash-generator/meta';
 import { jsonStudioTool } from './json-studio/meta';
 import { jwtInspectorTool } from './jwt-inspector/meta';
+import { qrGeneratorTool } from './qr-generator/meta';
 import { secretGeneratorTool } from './secret-generator/meta';
 import type { ToolCategory, ToolDefinition } from './types';
 
@@ -15,6 +16,7 @@ export const toolRegistry: readonly ToolDefinition[] = [
   jwtInspectorTool,
   hashGeneratorTool,
   jsonStudioTool,
+  qrGeneratorTool,
 ];
 
 /** Lowercase kebab-case: `json-formatter`, `uuid-v4`. */

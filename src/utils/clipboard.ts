@@ -28,3 +28,27 @@ export async function copyToClipboard(text: string): Promise<boolean> {
     return false;
   }
 }
+
+/** Whether PNG images can be written to the clipboard (async Clipboard API + ClipboardItem). */
+export function isImageClipboardSupported(): boolean {
+  const clipboard = getClipboard();
+  if (!clipboard || typeof clipboard.write !== 'function' || !('ClipboardItem' in globalThis)) {
+    return false;
+  }
+  return typeof ClipboardItem.supports === 'function' ? ClipboardItem.supports('image/png') : true;
+}
+
+/**
+ * Copy a PNG to the clipboard. Accepts a promise so the ClipboardItem is created synchronously
+ * inside the user gesture (required by Safari) while the image is still rendering.
+ */
+export async function copyImageToClipboard(png: Blob | Promise<Blob>): Promise<boolean> {
+  const clipboard = getClipboard();
+  if (!clipboard || !isImageClipboardSupported()) return false;
+  try {
+    await clipboard.write([new ClipboardItem({ 'image/png': png })]);
+    return true;
+  } catch {
+    return false;
+  }
+}
