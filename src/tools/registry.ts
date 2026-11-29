@@ -1,3 +1,4 @@
+import { base64EncoderTool } from './base64-encoder/meta';
 import { TOOL_CATEGORIES } from './categories';
 import { hashGeneratorTool } from './hash-generator/meta';
 import { imageOptimizerTool } from './image-optimizer/meta';
@@ -35,6 +36,7 @@ export const toolRegistry: readonly ToolDefinition[] = [
   zawgyiUnicodeTool,
   unitConverterTool,
   invoiceMakerTool,
+  base64EncoderTool,
 ];
 
 /** Lowercase kebab-case: `json-formatter`, `uuid-v4`. */

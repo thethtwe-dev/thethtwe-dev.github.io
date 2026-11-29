@@ -11,7 +11,7 @@ import {
   trimLines,
 } from './clean';
 import { applyAction, createHistory, MAX_UNDO_STEPS, setText, undo } from './history';
-import { decodeEntities, stripHtml } from './html';
+import { stripHtml } from './html';
 
 describe('line cleaners', () => {
   it('trims lines and reports how many changed', () => {
@@ -91,7 +91,6 @@ describe('stripHtml', () => {
     expect(
       stripHtml('Fish &amp; chips &lt;3 &copy;&nbsp;2026 &#169; &#x1F600; &unknown;').text,
     ).toBe('Fish & chips <3 © 2026 © 😀 &unknown;');
-    expect(decodeEntities('&#0; &#x110000; &#xD800;')).toBe('\uFFFD \uFFFD \uFFFD');
   });
 
   it('reports when there is nothing to strip', () => {

@@ -1,3 +1,5 @@
+import { decodeEntities } from '@/utils/entities';
+
 /**
  * Strip HTML to plain text with a small tokenizer: no DOM, no `innerHTML`, no `DOMParser`,
  * so nothing in the input is ever parsed as live HTML or executed.
@@ -16,46 +18,6 @@ const BLOCK_ELEMENTS = new Set(
     'h5 h6 header hr li main nav ol p pre section table tbody td tfoot th thead tr ul'
   ).split(' '),
 );
-
-const NAMED_ENTITIES: Readonly<Record<string, string>> = {
-  amp: '&',
-  lt: '<',
-  gt: '>',
-  quot: '"',
-  apos: "'",
-  nbsp: ' ',
-  copy: '©',
-  reg: '®',
-  trade: '™',
-  hellip: '…',
-  mdash: '—',
-  ndash: '–',
-  lsquo: '‘',
-  rsquo: '’',
-  ldquo: '“',
-  rdquo: '”',
-  laquo: '«',
-  raquo: '»',
-  bull: '•',
-  middot: '·',
-  deg: '°',
-  euro: '€',
-  times: '×',
-  divide: '÷',
-};
-
-/** Decode character references; unknown or malformed ones are left as written. */
-export function decodeEntities(text: string): string {
-  return text.replace(/&(#\d+|#[xX][\da-fA-F]+|[a-zA-Z]+);/g, (match, body: string) => {
-    if (body.startsWith('#')) {
-      const hex = body[1] === 'x' || body[1] === 'X';
-      const code = Number.parseInt(body.slice(hex ? 2 : 1), hex ? 16 : 10);
-      const valid = code > 0 && code <= 0x10ffff && (code < 0xd800 || code > 0xdfff);
-      return valid ? String.fromCodePoint(code) : '\uFFFD';
-    }
-    return NAMED_ENTITIES[body.toLowerCase()] ?? match;
-  });
-}
 
 /** Index just past the `>` that closes the tag starting at `start`, honouring quotes; -1 if none. */
 function tagEnd(html: string, start: number): number {
@@ -147,6 +109,8 @@ export function stripHtml(html: string): StripResult {
   }
 
   const text = output
+    // Plain-text output: non-breaking spaces from &nbsp; become ordinary spaces.
+    .replace(/\u00a0/g, ' ')
     .replace(/[^\S\n]+\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .replace(/^\n+|\n+$/g, '');

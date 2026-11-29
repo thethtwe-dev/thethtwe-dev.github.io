@@ -77,6 +77,7 @@ src/
                                tryDecodeBytes), format.ts (formatBytes), download.ts (Blob downloads),
                                files.ts (safe download names, file type checks),
                                rational.ts (exact BigInt decimals for money and units),
+                               entities.ts (HTML character references, no DOM parsing),
                                time.ts (formatRelative)
 ```
 
